@@ -9,7 +9,7 @@ export interface ArtboardImage {
 }
 
 export interface CaseStudyItem {
-  id: 'athena' | 'vectr' | 'coralis' | 'trackr';
+  id: 'athena' | 'vectr' | 'coralis' | 'trackr' | 'terrakin' | 'nginep';
   kicker: string;
   title: string;
   categoryLabel: string;
@@ -300,6 +300,63 @@ export const BRAND_CASE_STUDIES: Record<CaseStudyItem['id'], CaseStudyItem> = {
       { src: '/assets/brand/trackr/Artboard%2013.jpg', width: 1400, height: 760, code: 'ARTBOARD 13', label: 'Matte Olive Insulated Tumbler Bottle Mockup' },
       { src: '/assets/brand/trackr/Artboard%2014.jpg', width: 1400, height: 760, code: 'ARTBOARD 14', label: 'Embroidered Bucket Hats & Closing Trackr Wordmark Spread' }
     ]
+  },
+  terrakin: {
+    id: 'terrakin',
+    kicker: '05 / Specialty Coffee & Hospitality',
+    title: 'Terrakin',
+    categoryLabel: 'Brand Identity',
+    summary:
+      'Terra Kin is a specialty coffee sanctuary built at the intersection of regenerative stewardship and intentional hospitality. Deriving its identity from Terra (earth) and Kin (family), the brand represents a generational pact to honor the soil while nurturing the communities gathered around it. From direct-trade beans to eco-conscious brewing methods, Terra Kin transforms the daily coffee ritual into an active expression of care for the planet and the people who share it.',
+    deliverables: ['Logo & Wordmark', 'Visual Guidelines', 'Signage & Collateral'],
+    cover: {
+      src: '/assets/brand/terrakin/cover.jpg',
+      alt: 'Terrakin specialty coffee brand identity lightbox signage',
+      width: 6000,
+      height: 4500
+    },
+    gallery: [
+      { src: '/assets/brand/terrakin/Artboard%201.jpg', width: 2000, height: 1400, code: 'ARTBOARD 01', label: 'Terrakin Hero Identity & Botanical Backdrop' },
+      { src: '/assets/brand/terrakin/Artboard%202.jpg', width: 8334, height: 3399, code: 'ARTBOARD 02', label: 'Terrakin Brand Description & Brand Purpose' },
+      { src: '/assets/brand/terrakin/Artboard%203.jpg', width: 8334, height: 5770, code: 'ARTBOARD 03', label: 'Terrakin Brand Visual Spread 03' },
+      { src: '/assets/brand/terrakin/Artboard%204.jpg', width: 8334, height: 5770, code: 'ARTBOARD 04', label: 'Terrakin Brand Visual Spread 04' },
+      { src: '/assets/brand/terrakin/Artboard%205.jpg', width: 8334, height: 3165, code: 'ARTBOARD 05', label: 'Terrakin Brand Visual Banner 05' },
+      { src: '/assets/brand/terrakin/Artboard%206.jpg', width: 8334, height: 5848, code: 'ARTBOARD 06', label: 'Terrakin Brand Application Spread 06' },
+      { src: '/assets/brand/terrakin/Artboard%207.jpg', width: 8334, height: 5848, code: 'ARTBOARD 07', label: 'Terrakin Brand Application Spread 07' },
+      { src: '/assets/brand/terrakin/Artboard%208.jpg', width: 8334, height: 5848, code: 'ARTBOARD 08', label: 'Terrakin Brand Application Spread 08' },
+      { src: '/assets/brand/terrakin/Artboard%209.jpg', width: 8334, height: 5847, code: 'ARTBOARD 09', label: 'Terrakin Brand Application Spread 09' },
+      { src: '/assets/brand/terrakin/Artboard%2010.jpg', width: 8334, height: 5847, code: 'ARTBOARD 10', label: 'Terrakin Brand Application Spread 10' },
+      { src: '/assets/brand/terrakin/Artboard%2011.jpg', width: 8334, height: 5847, code: 'ARTBOARD 11', label: 'Terrakin Closing Brand Spread 11' }
+    ]
+  },
+  nginep: {
+    id: 'nginep',
+    kicker: '06 / Glamping & Cafe',
+    title: 'Nginep',
+    categoryLabel: 'Brand Identity',
+    summary:
+      'NGINEP is an integrated hospitality destination that combines the luxury of outdoor living with the warmth of an artisan culinary space. Built around the philosophy of "Escape, Unwind, and Connect," NGINEP offers a serene retreat from urban life for travelers, families, and communities seeking raw natural beauty paired with modern comforts.',
+    deliverables: ['Logo & Emblem', 'Visual Guidelines', 'Hospitality Collateral'],
+    cover: {
+      src: '/assets/brand/nginep/cover.jpg',
+      alt: 'Nginep glamping and cafe brand identity emblem',
+      width: 2000,
+      height: 1301
+    },
+    gallery: [
+      { src: '/assets/brand/nginep/1.jpg', width: 2000, height: 1400, code: 'SLIDE 01', label: 'Nginep Glamping & Cafe Hero Emblem' },
+      { src: '/assets/brand/nginep/2.jpg', width: 2000, height: 805, code: 'SLIDE 02', label: 'Nginep About Us & Philosophy' },
+      { src: '/assets/brand/nginep/3.jpg', width: 2000, height: 1149, code: 'SLIDE 03', label: 'Nginep Brand Presentation 03' },
+      { src: '/assets/brand/nginep/4.jpg', width: 2000, height: 1149, code: 'SLIDE 04', label: 'Nginep Brand Presentation 04' },
+      { src: '/assets/brand/nginep/5.jpg', width: 2000, height: 1400, code: 'SLIDE 05', label: 'Nginep Brand Presentation 05' },
+      { src: '/assets/brand/nginep/6.jpg', width: 2000, height: 1400, code: 'SLIDE 06', label: 'Nginep Brand Presentation 06' },
+      { src: '/assets/brand/nginep/7.jpg', width: 2000, height: 1149, code: 'SLIDE 07', label: 'Nginep Brand Presentation 07' },
+      { src: '/assets/brand/nginep/8.jpg', width: 2000, height: 308, code: 'SLIDE 08', label: 'Nginep Wide Identity Strip 08' },
+      { src: '/assets/brand/nginep/9.jpg', width: 2000, height: 1024, code: 'SLIDE 09', label: 'Nginep Brand Presentation 09' },
+      { src: '/assets/brand/nginep/10.jpg', width: 2000, height: 1404, code: 'SLIDE 10', label: 'Nginep Brand Presentation 10' },
+      { src: '/assets/brand/nginep/11.jpg', width: 2000, height: 1404, code: 'SLIDE 11', label: 'Nginep Brand Presentation 11' },
+      { src: '/assets/brand/nginep/12.jpg', width: 2000, height: 1301, code: 'SLIDE 12', label: 'Nginep Closing Brand Presentation 12' }
+    ]
   }
 };
 
@@ -523,7 +580,7 @@ export const SELECTED_PROJECTS: SelectedProjectSlide[] = [
 ];
 
 export const WORK_CATALOG: WorkCatalogCard[] = [
-  ...(['athena', 'vectr', 'coralis', 'trackr'] as CaseStudyItem['id'][]).map((id, idx) => {
+  ...(['athena', 'vectr', 'coralis', 'trackr', 'terrakin', 'nginep'] as CaseStudyItem['id'][]).map((id, idx) => {
     const item = BRAND_CASE_STUDIES[id];
     return {
       id: item.id,
@@ -546,7 +603,7 @@ export const WORK_CATALOG: WorkCatalogCard[] = [
     const brand = SOCIAL_BRANDS[id];
     return {
       id: brand.id,
-      sequence: String(idx + 5).padStart(2, '0'),
+      sequence: String(idx + 7).padStart(2, '0'),
       title: brand.title,
       category: 'social' as const,
       categoryLabel: 'Social Media',
@@ -563,7 +620,7 @@ export const WORK_CATALOG: WorkCatalogCard[] = [
   }),
   ...POSTERS.map((poster, idx) => ({
     id: poster.id,
-    sequence: String(idx + 9).padStart(2, '0'),
+    sequence: String(idx + 11).padStart(2, '0'),
     title: poster.title,
     category: 'poster' as const,
     categoryLabel: 'Poster Design',

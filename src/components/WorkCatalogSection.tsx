@@ -3,6 +3,7 @@
 import React, { useMemo, useState } from 'react';
 import {
   WORK_CATALOG,
+  type CaseStudyItem,
   type SocialBrandItem,
   type WorkCatalogCard,
   type WorkCategory
@@ -10,7 +11,7 @@ import {
 import { CheckIcon, CloseIcon, SearchIcon, ShareIcon } from './Icons';
 
 interface WorkCatalogSectionProps {
-  onOpenCaseStudy: (id: 'athena' | 'vectr' | 'coralis' | 'trackr', triggerEl: HTMLElement | null) => void;
+  onOpenCaseStudy: (id: CaseStudyItem['id'], triggerEl: HTMLElement | null) => void;
   onSelectSocialBrand: (brandId: SocialBrandItem['id'], scrollToShowcase: boolean) => void;
   onOpenPosterLightbox: (posterIndex: number, triggerEl: HTMLElement | null) => void;
   onSoundClick: () => void;
@@ -94,7 +95,7 @@ export default function WorkCatalogSection({
   const handleOpenCard = (item: WorkCatalogCard, triggerEl: HTMLElement | null) => {
     onSoundClick();
     if (item.actionType === 'case-study') {
-      onOpenCaseStudy(item.targetId as 'athena' | 'vectr' | 'coralis' | 'trackr', triggerEl);
+      onOpenCaseStudy(item.targetId as CaseStudyItem['id'], triggerEl);
     } else if (item.actionType === 'social') {
       onSelectSocialBrand(item.targetId as SocialBrandItem['id'], true);
     } else if (item.actionType === 'poster' && typeof item.posterIndex === 'number') {
