@@ -114,9 +114,9 @@ export const OWNER_PROFILE = {
   },
   studioFeatured: {
     src: '/assets/about/PP.jpg',
-    alt: 'Athena fragrance identity visual showcase by Nookspace',
-    width: 4000,
-    height: 2800
+    alt: 'Mustofa Affani',
+    width: 3560,
+    height: 4501
   },
   experience: [
     { organization: 'Freelance', period: '2022–Present', role: 'Graphic Designer' },

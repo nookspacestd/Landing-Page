@@ -55,7 +55,7 @@ export default function AboutSection({ onSoundClick }: AboutSectionProps) {
               />
             </div>
             <div className="flex items-center justify-between border-t border-[var(--section-dark-border)] px-5 py-3.5 text-xs font-semibold text-[var(--section-dark-muted)]">
-              <span>Athena Featured Direction</span>
+              <span>Mustofa Affani</span>
               <span className="text-[var(--accent-on-section-dark)]">Indonesia</span>
             </div>
           </div>
