@@ -219,7 +219,7 @@ export default function WorkCatalogSection({
           <div className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {filteredItems.map((item) => {
               const isCopied = copiedId === item.id;
-              const useContain = item.category === 'poster' || item.category === 'social' || item.id === 'coralis';
+              const useContain = item.category === 'poster' || item.category === 'social';
               return (
                 <article
                   key={item.id}

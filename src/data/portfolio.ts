@@ -66,6 +66,8 @@ export interface SelectedProjectSlide {
   status: 'Case Study' | 'Feed + Motion';
   coverSrc: string;
   coverType: 'image' | 'video';
+  width: number;
+  height: number;
   alt: string;
   actionType: 'case-study' | 'social';
   targetId: CaseStudyItem['id'] | SocialBrandItem['id'];
@@ -184,10 +186,10 @@ export const BRAND_CASE_STUDIES: Record<CaseStudyItem['id'], CaseStudyItem> = {
       'Crafting a timeless and regal visual identity for Athena Parfume. Drawing inspiration from Greek mythology, the design features a neoclassical profile of Athena crowned in her helmet, framed within a clean geometric crest to exude elegance, heritage, and sophistication. Paired with a strong, modern uppercase logotype to give the brand a luxurious shelf-presence.',
     deliverables: ['Logo & Monogram', 'Bottle & Box Packaging', 'Signage & Collateral'],
     cover: {
-      src: '/assets/brand/athena/cover.jpg',
+      src: '/assets/brand/athena/Coverwork.jpg',
       alt: 'Athena perfume brand identity visual with gold bottle',
-      width: 8001,
-      height: 4501
+      width: 4000,
+      height: 2800
     },
     gallery: [
       { src: '/assets/brand/athena/cover.jpg', width: 8001, height: 4501, code: 'MAIN COVER', label: 'Athena Perfume Brand Overview' },
@@ -216,10 +218,10 @@ export const BRAND_CASE_STUDIES: Record<CaseStudyItem['id'], CaseStudyItem> = {
       'VECTR is a local hardware startup designing next-generation digital watches. Unlike conventional smartwatches cluttered with notification distractions or classic 1980s retro-style digital watches, VECTR combines modern architectural aesthetics with Memory-in-Pixel (MIP) display technology offering up to 30 days of battery life. Crafted with lightweight titanium and sapphire crystal, the timepiece is engineered for both everyday wear and outdoor activities.',
     deliverables: ['Logotype & Symbol', 'Smartwatch UI Mockup', 'Stationery & Guidelines'],
     cover: {
-      src: '/assets/brand/vectr/Cover.jpg',
+      src: '/assets/brand/vectr/COVERWORK.jpg',
       alt: 'VECTR smartwatch brand visual identity and mockup',
-      width: 8000,
-      height: 4500
+      width: 4000,
+      height: 2666
     },
     gallery: [
       { src: '/assets/brand/vectr/Artboard%201.jpg', width: 8000, height: 4500, code: 'ARTBOARD 01', label: 'VECTR Brand Identity Opening Title Spread' },
@@ -245,10 +247,10 @@ export const BRAND_CASE_STUDIES: Record<CaseStudyItem['id'], CaseStudyItem> = {
       'CORALIS is a contemporary clothing and streetwear brand built on bold self-expression and fluid movement. Blending organic, coral-inspired graphics with sharp, structured apparel design and a fearless crimson-magenta palette, CORALIS creates statement pieces crafted for confident individuals who refuse to blend into the crowd.',
     deliverables: ['Streetwear Mark', 'Apparel Graphics', 'Neon Signage & Keychain'],
     cover: {
-      src: '/assets/brand/coralis/Cover.jpg',
+      src: '/assets/brand/coralis/COVERMARK.jpg',
       alt: 'Coralis streetwear neon signage and apparel showcase',
-      width: 4000,
-      height: 5000
+      width: 2000,
+      height: 1400
     },
     gallery: [
       { src: '/assets/brand/coralis/Artboard%201.jpg', width: 2000, height: 1400, code: 'ARTBOARD 01', label: 'Oversized Cream T-Shirt Back-Print & White Lockup' },
@@ -447,6 +449,8 @@ export const SELECTED_PROJECTS: SelectedProjectSlide[] = [
     status: 'Case Study',
     coverSrc: '/assets/brand/athena/cover.jpg',
     coverType: 'image',
+    width: 8001,
+    height: 4501,
     alt: 'Athena perfume brand identity visual',
     actionType: 'case-study',
     targetId: 'athena'
@@ -458,6 +462,8 @@ export const SELECTED_PROJECTS: SelectedProjectSlide[] = [
     status: 'Case Study',
     coverSrc: '/assets/brand/vectr/Cover.jpg',
     coverType: 'image',
+    width: 8000,
+    height: 4500,
     alt: 'VECTR smartwatch brand visual identity',
     actionType: 'case-study',
     targetId: 'vectr'
@@ -469,6 +475,8 @@ export const SELECTED_PROJECTS: SelectedProjectSlide[] = [
     status: 'Case Study',
     coverSrc: '/assets/brand/coralis/Cover.jpg',
     coverType: 'image',
+    width: 4000,
+    height: 5000,
     alt: 'Coralis streetwear visual identity showcase',
     actionType: 'case-study',
     targetId: 'coralis'
@@ -480,6 +488,8 @@ export const SELECTED_PROJECTS: SelectedProjectSlide[] = [
     status: 'Case Study',
     coverSrc: '/assets/brand/trackr/cover.jpg',
     coverType: 'image',
+    width: 1400,
+    height: 1338,
     alt: 'Trackr athletic brand campaign visual',
     actionType: 'case-study',
     targetId: 'trackr'
@@ -491,6 +501,8 @@ export const SELECTED_PROJECTS: SelectedProjectSlide[] = [
     status: 'Feed + Motion',
     coverSrc: '/assets/social/moodcha/cover.mp4',
     coverType: 'video',
+    width: 1440,
+    height: 1920,
     alt: 'Moodcha Instagram 3x3 motion preview',
     actionType: 'social',
     targetId: 'moodcha'
@@ -502,6 +514,8 @@ export const SELECTED_PROJECTS: SelectedProjectSlide[] = [
     status: 'Feed + Motion',
     coverSrc: '/assets/social/maki-maki/COVER.mp4',
     coverType: 'video',
+    width: 1440,
+    height: 1920,
     alt: 'Maki-Maki Instagram 3x3 motion preview',
     actionType: 'social',
     targetId: 'maki-maki'

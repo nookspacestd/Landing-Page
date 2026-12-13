@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useRef, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { motion } from 'framer-motion';
 import { SELECTED_PROJECTS, type SelectedProjectSlide } from '@/data/portfolio';
 import { ArrowLeftIcon, ArrowRightIcon } from './Icons';
@@ -15,11 +15,22 @@ export default function SelectedProjectsCarousel({
   onSoundClick
 }: SelectedProjectsCarouselProps) {
   const [activeIndex, setActiveIndex] = useState(0);
+  const [isCompact, setIsCompact] = useState(false);
   const openBtnRef = useRef<HTMLButtonElement | null>(null);
   const swipeStart = useRef<{ x: number; y: number } | null>(null);
 
+  useEffect(() => {
+    const updateViewportMode = () => {
+      setIsCompact(window.innerWidth < 640);
+    };
+    updateViewportMode();
+    window.addEventListener('resize', updateViewportMode, { passive: true });
+    return () => window.removeEventListener('resize', updateViewportMode);
+  }, []);
+
   const total = SELECTED_PROJECTS.length;
   const activeSlide = SELECTED_PROJECTS[activeIndex];
+  const fanStepX = isCompact ? 64 : activeSlide.width > activeSlide.height ? 185 : 145;
 
   const step = (delta: number) => {
     onSoundClick();
@@ -57,7 +68,7 @@ export default function SelectedProjectsCarousel({
           </p>
         </div>
 
-        {/* 3D Fanned Stacked Card Stage */}
+        {/* 3D Fanned Stacked Card Stage (Aspect-fitted to each image) */}
         <div
           role="region"
           aria-roledescription="carousel"
@@ -84,7 +95,7 @@ export default function SelectedProjectsCarousel({
               step(dx < 0 ? 1 : -1);
             }
           }}
-          className="relative mt-10 flex h-[410px] touch-pan-y select-none items-center justify-center sm:mt-12 sm:h-[470px]"
+          className="selected-carousel-stage relative mt-10 flex h-[380px] touch-pan-y select-none items-center justify-center sm:mt-12 sm:h-[470px]"
           style={{ perspective: 1200 }}
         >
           {SELECTED_PROJECTS.map((slide, idx) => {
@@ -97,16 +108,18 @@ export default function SelectedProjectsCarousel({
               return null;
             }
 
-            const translateX = offset * 115;
+            const translateX = offset * fanStepX;
             const scale = isActive ? 1 : absOffset === 1 ? 0.87 : 0.74;
             const rotateY = offset * -10;
             const opacity = isActive ? 1 : absOffset === 1 ? 0.78 : 0.42;
             const zIndex = 30 - absOffset * 10;
+            const aspectRatioValue = slide.width / slide.height;
 
             return (
               <motion.button
                 key={slide.id}
                 type="button"
+                data-carousel-card={slide.id}
                 aria-label={isActive ? `Open ${slide.title} (${slide.category})` : `Focus ${slide.title}`}
                 onClick={(event) => {
                   if (isActive) {
@@ -128,8 +141,12 @@ export default function SelectedProjectsCarousel({
                   duration: 0.42,
                   ease: [0.22, 1, 0.36, 1]
                 }}
-                style={{ zIndex }}
-                className={`group absolute h-[360px] w-[268px] overflow-hidden rounded-[24px] border text-left transition-shadow sm:h-[430px] sm:w-[325px] ${
+                style={{
+                  zIndex,
+                  aspectRatio: `${slide.width} / ${slide.height}`,
+                  width: `min(calc(100vw - 2.5rem), 680px, calc(var(--carousel-max-h) * ${aspectRatioValue}))`
+                }}
+                className={`group absolute h-auto overflow-hidden rounded-[22px] border text-left transition-shadow ${
                   isActive
                     ? 'border-[#090B10]/20 shadow-[0_24px_60px_rgba(9,11,16,0.22)]'
                     : 'border-[#090B10]/10 shadow-[0_12px_30px_rgba(9,11,16,0.12)]'
@@ -138,29 +155,33 @@ export default function SelectedProjectsCarousel({
                 {slide.coverType === 'video' ? (
                   <video
                     src={slide.coverSrc}
+                    width={slide.width}
+                    height={slide.height}
                     muted
                     loop
                     playsInline
                     autoPlay={isActive}
                     preload="metadata"
                     aria-label={slide.alt}
-                    className="h-full w-full object-contain bg-[#090B10]"
+                    className="block h-full w-full bg-[#090B10] object-contain"
                   />
                 ) : (
                   <img
                     src={slide.coverSrc}
                     alt={slide.alt}
+                    width={slide.width}
+                    height={slide.height}
                     loading={idx === 0 ? 'eager' : 'lazy'}
-                    className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                    className="block h-full w-full object-contain transition-transform duration-500 group-hover:scale-[1.02]"
                   />
                 )}
 
                 <div
                   aria-hidden="true"
-                  className="pointer-events-none absolute inset-x-0 bottom-0 h-36 bg-gradient-to-t from-[#07080B]/95 via-[#07080B]/65 to-transparent"
+                  className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#07080B]/95 via-[#07080B]/65 to-transparent sm:h-32"
                 />
 
-                <div className="absolute inset-x-0 bottom-0 p-5 text-white">
+                <div className="absolute inset-x-0 bottom-0 p-3.5 text-white sm:p-5">
                   <div className="flex items-center justify-between gap-2">
                     <span className="inline-flex items-center rounded-full border border-white/25 bg-[#07080B]/70 px-2.5 py-0.5 text-[11px] font-semibold tracking-wide text-[#93C5FD]">
                       {slide.status}
@@ -169,7 +190,7 @@ export default function SelectedProjectsCarousel({
                       {String(idx + 1).padStart(2, '0')}
                     </span>
                   </div>
-                  <h3 className="mt-2 text-xl font-extrabold tracking-tight text-white sm:text-2xl">
+                  <h3 className="mt-1.5 text-lg font-extrabold tracking-tight text-white sm:mt-2 sm:text-2xl">
                     {slide.title}
                   </h3>
                   <p className="mt-0.5 text-xs font-medium text-white/80">

@@ -173,6 +173,17 @@
   height: auto;
 }
 
+/* Selected projects carousel aspect-ratio ceiling */
+.selected-carousel-stage {
+  --carousel-max-h: 350px;
+}
+
+@media (min-width: 640px) {
+  .selected-carousel-stage {
+    --carousel-max-h: 430px;
+  }
+}
+
 /* Clamp utility */
 .line-clamp-3 {
   display: -webkit-box;
