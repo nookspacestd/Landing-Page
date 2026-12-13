@@ -113,7 +113,7 @@ export const OWNER_PROFILE = {
     height: 4501
   },
   studioFeatured: {
-    src: '/assets/hero/hero-featured.jpg',
+    src: '/assets/about/PP.jpg',
     alt: 'Athena fragrance identity visual showcase by Nookspace',
     width: 4000,
     height: 2800
