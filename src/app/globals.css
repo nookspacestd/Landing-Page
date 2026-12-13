@@ -141,25 +141,12 @@
   display: flex;
   width: max-content;
   animation: nook-marquee 26s linear infinite;
-}
-
-.marquee-track.is-paused {
-  animation-play-state: paused;
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .marquee-viewport:hover .marquee-track {
-    animation-play-state: paused;
-  }
+  will-change: transform;
 }
 
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
-  }
-
-  .marquee-track {
-    animation: none;
   }
 }
 
