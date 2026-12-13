@@ -118,16 +118,18 @@ export default function CaseStudyModal({ project, onClose, onSoundClick }: CaseS
                 </p>
               )}
 
-              <ul className="mt-4 flex flex-wrap gap-2">
-                {project.deliverables.map((item) => (
-                  <li
-                    key={item}
-                    className="rounded-full border border-[var(--section-dark-border)] bg-[var(--section-dark-bg)] px-3.5 py-1.5 text-xs font-semibold text-[var(--section-dark-text)]"
-                  >
-                    {item}
-                  </li>
-                ))}
-              </ul>
+              {project.deliverables.length > 0 && (
+                <ul className="mt-4 flex flex-wrap gap-2">
+                  {project.deliverables.map((item) => (
+                    <li
+                      key={item}
+                      className="rounded-full border border-[var(--section-dark-border)] bg-[var(--section-dark-bg)] px-3.5 py-1.5 text-xs font-semibold text-[var(--section-dark-text)]"
+                    >
+                      {item}
+                    </li>
+                  ))}
+                </ul>
+              )}
 
               {/* Zero-gap seamless vertical stack */}
               <div className="modal-gallery-seamless mt-6">

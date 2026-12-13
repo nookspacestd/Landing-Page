@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useCallback, useEffect, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { MotionConfig } from 'framer-motion';
 import {
   BRAND_CASE_STUDIES,
@@ -9,6 +9,11 @@ import {
   type SelectedProjectSlide,
   type SocialBrandItem
 } from '@/data/portfolio';
+import {
+  cmsRecordToCaseStudy,
+  fetchPublishedProjects,
+  type CmsProjectRecord
+} from '@/lib/supabase';
 import { playUiClick } from '@/lib/sound';
 import Navbar, { type NavSectionId } from './Navbar';
 import HeroSection from './HeroSection';
@@ -32,7 +37,8 @@ export default function PortfolioApp() {
   const [activeSocialBrand, setActiveSocialBrand] = useState<SocialBrandItem['id']>('moodcha');
   const [selectedService, setSelectedService] = useState('Brand Identity');
 
-  const [caseStudyId, setCaseStudyId] = useState<CaseStudyItem['id'] | null>(null);
+  const [cmsProjects, setCmsProjects] = useState<CmsProjectRecord[]>([]);
+  const [activeCaseStudy, setActiveCaseStudy] = useState<CaseStudyItem | null>(null);
   const lastCaseTriggerRef = useRef<HTMLElement | null>(null);
 
   const [lightboxState, setLightboxState] = useState<{
@@ -56,6 +62,38 @@ export default function PortfolioApp() {
       // Ignore theme read failures
     }
   }, []);
+
+  useEffect(() => {
+    let active = true;
+    void fetchPublishedProjects().then((records) => {
+      if (active && records.length) {
+        setCmsProjects(records);
+      }
+    });
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  const cmsCarouselSlides = useMemo<SelectedProjectSlide[]>(
+    () =>
+      cmsProjects
+        .filter((rec) => rec.featured)
+        .map((rec) => ({
+          id: `cms-${rec.id}`,
+          title: rec.title,
+          category: rec.category,
+          status: rec.status || 'Completed',
+          coverSrc: rec.image_url,
+          coverType: 'image',
+          width: rec.image_width || 1920,
+          height: rec.image_height || 1440,
+          alt: `${rec.title} (${rec.category})`,
+          actionType: 'case-study',
+          targetId: rec.id
+        })),
+    [cmsProjects]
+  );
 
   const handleToggleTheme = useCallback(() => {
     setTheme((prev) => {
@@ -115,11 +153,16 @@ export default function PortfolioApp() {
 
   const openCaseStudy = useCallback((id: CaseStudyItem['id'], triggerEl: HTMLElement | null) => {
     lastCaseTriggerRef.current = triggerEl;
-    setCaseStudyId(id);
+    setActiveCaseStudy(BRAND_CASE_STUDIES[id] || null);
+  }, []);
+
+  const openCmsCaseStudy = useCallback((record: CmsProjectRecord, triggerEl: HTMLElement | null) => {
+    lastCaseTriggerRef.current = triggerEl;
+    setActiveCaseStudy(cmsRecordToCaseStudy(record));
   }, []);
 
   const closeCaseStudy = useCallback(() => {
-    setCaseStudyId(null);
+    setActiveCaseStudy(null);
     const trigger = lastCaseTriggerRef.current;
     lastCaseTriggerRef.current = null;
     if (trigger && trigger.isConnected) {
@@ -139,13 +182,20 @@ export default function PortfolioApp() {
 
   const handleOpenSelectedProject = useCallback(
     (slide: SelectedProjectSlide, triggerEl: HTMLElement | null) => {
+      if (slide.id.startsWith('cms-')) {
+        const cmsMatch = cmsProjects.find((rec) => rec.id === slide.targetId);
+        if (cmsMatch) {
+          openCmsCaseStudy(cmsMatch, triggerEl);
+        }
+        return;
+      }
       if (slide.actionType === 'case-study') {
         openCaseStudy(slide.targetId as CaseStudyItem['id'], triggerEl);
       } else {
         handleSelectSocialBrand(slide.targetId as SocialBrandItem['id'], true);
       }
     },
-    [openCaseStudy, handleSelectSocialBrand]
+    [cmsProjects, openCaseStudy, openCmsCaseStudy, handleSelectSocialBrand]
   );
 
   const openLightbox = useCallback((items: LightboxSlide[], startIndex: number, triggerEl: HTMLElement | null) => {
@@ -203,11 +253,14 @@ export default function PortfolioApp() {
         <HeroSection onSoundClick={triggerClickSound} />
         <MarqueeTicker />
         <SelectedProjectsCarousel
+          extraSlides={cmsCarouselSlides}
           onOpenProject={handleOpenSelectedProject}
           onSoundClick={triggerClickSound}
         />
         <WorkCatalogSection
+          cmsProjects={cmsProjects}
           onOpenCaseStudy={openCaseStudy}
+          onOpenCmsProject={openCmsCaseStudy}
           onSelectSocialBrand={handleSelectSocialBrand}
           onOpenPosterLightbox={openPosterLightbox}
           onSoundClick={triggerClickSound}
@@ -240,7 +293,7 @@ export default function PortfolioApp() {
       />
 
       <CaseStudyModal
-        project={caseStudyId ? BRAND_CASE_STUDIES[caseStudyId] : null}
+        project={activeCaseStudy}
         onClose={closeCaseStudy}
         onSoundClick={triggerClickSound}
       />

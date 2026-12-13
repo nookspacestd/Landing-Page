@@ -8,24 +8,22 @@ import {
   type WorkCatalogCard,
   type WorkCategory
 } from '@/data/portfolio';
+import { mapCmsCategoryToWorkCategory, type CmsProjectRecord } from '@/lib/supabase';
 import { CheckIcon, CloseIcon, SearchIcon, ShareIcon } from './Icons';
 
 interface WorkCatalogSectionProps {
+  cmsProjects?: CmsProjectRecord[];
   onOpenCaseStudy: (id: CaseStudyItem['id'], triggerEl: HTMLElement | null) => void;
+  onOpenCmsProject?: (record: CmsProjectRecord, triggerEl: HTMLElement | null) => void;
   onSelectSocialBrand: (brandId: SocialBrandItem['id'], scrollToShowcase: boolean) => void;
   onOpenPosterLightbox: (posterIndex: number, triggerEl: HTMLElement | null) => void;
   onSoundClick: () => void;
 }
 
-const FILTER_OPTIONS: { key: 'all' | WorkCategory; label: string; count: number }[] = [
-  { key: 'all', label: 'All', count: WORK_CATALOG.length },
-  { key: 'brand', label: 'Brand Identity', count: WORK_CATALOG.filter((i) => i.category === 'brand').length },
-  { key: 'social', label: 'Social Media', count: WORK_CATALOG.filter((i) => i.category === 'social').length },
-  { key: 'poster', label: 'Poster Design', count: WORK_CATALOG.filter((i) => i.category === 'poster').length }
-];
-
 export default function WorkCatalogSection({
+  cmsProjects = [],
   onOpenCaseStudy,
+  onOpenCmsProject,
   onSelectSocialBrand,
   onOpenPosterLightbox,
   onSoundClick
@@ -35,16 +33,46 @@ export default function WorkCatalogSection({
   const [copiedId, setCopiedId] = useState<string | null>(null);
   const [shareStatus, setShareStatus] = useState('');
 
+  const combinedCatalog = useMemo(() => {
+    const cmsCards: WorkCatalogCard[] = cmsProjects.map((rec) => ({
+      id: `cms-${rec.id}`,
+      sequence: rec.index_number || '00',
+      title: rec.title,
+      category: mapCmsCategoryToWorkCategory(rec.category),
+      categoryLabel: rec.category,
+      statusLabel: rec.status || 'Completed',
+      summary: rec.description || '',
+      mediaType: 'image',
+      src: rec.image_url,
+      alt: `${rec.title} (${rec.category})`,
+      width: rec.image_width || 1920,
+      height: rec.image_height || 1440,
+      actionType: 'case-study',
+      targetId: rec.id
+    }));
+    return [...cmsCards, ...WORK_CATALOG];
+  }, [cmsProjects]);
+
+  const filterOptions = useMemo<{ key: 'all' | WorkCategory; label: string; count: number }[]>(
+    () => [
+      { key: 'all', label: 'All', count: combinedCatalog.length },
+      { key: 'brand', label: 'Brand Identity', count: combinedCatalog.filter((i) => i.category === 'brand').length },
+      { key: 'social', label: 'Social Media', count: combinedCatalog.filter((i) => i.category === 'social').length },
+      { key: 'poster', label: 'Poster Design', count: combinedCatalog.filter((i) => i.category === 'poster').length }
+    ],
+    [combinedCatalog]
+  );
+
   const filteredItems = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
-    return WORK_CATALOG.filter((item) => {
+    return combinedCatalog.filter((item) => {
       const categoryMatches = activeFilter === 'all' || item.category === activeFilter;
       if (!categoryMatches) return false;
       if (!q) return true;
       const haystack = `${item.title} ${item.categoryLabel} ${item.statusLabel} ${item.summary}`.toLowerCase();
       return haystack.includes(q);
     });
-  }, [activeFilter, searchQuery]);
+  }, [combinedCatalog, activeFilter, searchQuery]);
 
   const handleShare = async (event: React.MouseEvent<HTMLButtonElement>, item: WorkCatalogCard) => {
     event.stopPropagation();
@@ -94,6 +122,13 @@ export default function WorkCatalogSection({
 
   const handleOpenCard = (item: WorkCatalogCard, triggerEl: HTMLElement | null) => {
     onSoundClick();
+    if (item.id.startsWith('cms-')) {
+      const cmsMatch = cmsProjects.find((rec) => rec.id === item.targetId);
+      if (cmsMatch && onOpenCmsProject) {
+        onOpenCmsProject(cmsMatch, triggerEl);
+      }
+      return;
+    }
     if (item.actionType === 'case-study') {
       onOpenCaseStudy(item.targetId as CaseStudyItem['id'], triggerEl);
     } else if (item.actionType === 'social') {
@@ -162,7 +197,7 @@ export default function WorkCatalogSection({
           </div>
 
           <div role="group" aria-label="Filter projects by category" className="flex flex-wrap gap-2">
-            {FILTER_OPTIONS.map((option) => {
+            {filterOptions.map((option) => {
               const isActive = activeFilter === option.key;
               return (
                 <button

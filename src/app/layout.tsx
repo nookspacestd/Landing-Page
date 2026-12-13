@@ -23,9 +23,9 @@ export const metadata: Metadata = {
     type: 'website',
     images: [
       {
-        url: '/assets/hero/hero-featured.jpg',
-        width: 4000,
-        height: 2800,
+        url: '/assets/hero/hero-featured.webp',
+        width: 1920,
+        height: 1344,
         alt: 'Nookspace Brand Identity Portfolio Showcase'
       }
     ]

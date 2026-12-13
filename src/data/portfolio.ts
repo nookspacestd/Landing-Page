@@ -63,14 +63,14 @@ export interface SelectedProjectSlide {
   id: string;
   title: string;
   category: string;
-  status: 'Case Study' | 'Feed + Motion';
+  status: string;
   coverSrc: string;
   coverType: 'image' | 'video';
   width: number;
   height: number;
   alt: string;
   actionType: 'case-study' | 'social';
-  targetId: CaseStudyItem['id'] | SocialBrandItem['id'];
+  targetId: string;
 }
 
 export interface WorkCatalogCard {
@@ -109,16 +109,16 @@ export const OWNER_PROFILE = {
   subHeadline: 'Designing brand identities, social media systems, and campaign visuals with intention.',
   bio: 'Hi, I am Mustofa Affani, a multidisciplinary Graphic & Brand Identity Designer based in Indonesia. Over the past four years working within creative design agencies including Wuapic Visual and Nookspace Studio, I have partnered with startups, growing enterprises, and diverse brands to translate business goals into clear, memorable, and impactful visuals.',
   portrait: {
-    src: '/assets/about/PP.jpg',
+    src: '/assets/about/PP.webp',
     alt: 'Mustofa Affani portrait photograph',
-    width: 3560,
-    height: 4501
+    width: 1920,
+    height: 2428
   },
   studioFeatured: {
-    src: '/assets/about/PP.jpg',
+    src: '/assets/about/PP.webp',
     alt: 'Mustofa Affani',
-    width: 3560,
-    height: 4501
+    width: 1920,
+    height: 2428
   },
   experience: [
     { organization: 'Freelance', period: '2022–Present', role: 'Graphic Designer' },
@@ -186,27 +186,27 @@ export const BRAND_CASE_STUDIES: Record<CaseStudyItem['id'], CaseStudyItem> = {
       'Crafting a timeless and regal visual identity for Athena Parfume. Drawing inspiration from Greek mythology, the design features a neoclassical profile of Athena crowned in her helmet, framed within a clean geometric crest to exude elegance, heritage, and sophistication. Paired with a strong, modern uppercase logotype to give the brand a luxurious shelf-presence.',
     deliverables: ['Logo & Monogram', 'Bottle & Box Packaging', 'Signage & Collateral'],
     cover: {
-      src: '/assets/brand/athena/Coverwork.jpg',
+      src: '/assets/brand/athena/Coverwork.webp',
       alt: 'Athena perfume brand identity visual with gold bottle',
-      width: 4000,
-      height: 2800
+      width: 1920,
+      height: 1344
     },
     gallery: [
-      { src: '/assets/brand/athena/cover.jpg', width: 8001, height: 4501, code: 'MAIN COVER', label: 'Athena Perfume Brand Overview' },
-      { src: '/assets/brand/athena/Artboard%201.jpg', width: 4000, height: 2800, code: 'ARTBOARD 01', label: 'Athena Brand Story & Lockup' },
-      { src: '/assets/brand/athena/Artboard%202.jpg', width: 4000, height: 2800, code: 'ARTBOARD 02', label: 'Athena Gold Crest Emblem & Wordmark' },
-      { src: '/assets/brand/athena/Artboard%203.jpg', width: 4000, height: 2800, code: 'ARTBOARD 03', label: 'Athena Gold Perfume Bottle Showcase' },
-      { src: '/assets/brand/athena/Artboard%205.jpg', width: 4000, height: 2801, code: 'ARTBOARD 05', label: 'Classical Athena Helmeted Statue Artwork' },
-      { src: '/assets/brand/athena/Artboard%206.jpg', width: 4000, height: 1107, code: 'ARTBOARD 06', label: 'Athena Classical Triptych Banner' },
-      { src: '/assets/brand/athena/Artboard%207.jpg', width: 4000, height: 1646, code: 'ARTBOARD 07', label: 'Athena Fragrance Notes & Botanical Ingredients' },
-      { src: '/assets/brand/athena/Artboard%208.jpg', width: 4000, height: 466, code: 'ARTBOARD 08', label: 'Athena Repeating Crest Pattern Strip' },
-      { src: '/assets/brand/athena/Artboard%209.jpg', width: 4000, height: 2647, code: 'ARTBOARD 09', label: 'Athena Box Packaging Dieline on Brocade' },
-      { src: '/assets/brand/athena/Artboard%2010.jpg', width: 4000, height: 2318, code: 'ARTBOARD 10', label: 'Athena Perfume Box 3D Packaging Mockup' },
-      { src: '/assets/brand/athena/Artboard%2011.jpg', width: 4000, height: 2319, code: 'ARTBOARD 11', label: 'Athena Bottle on Marble & Crest Swatch' },
-      { src: '/assets/brand/athena/Artboard%2012.jpg', width: 4000, height: 2300, code: 'ARTBOARD 12', label: 'Athena Exterior Lightbox & Storefront Signage' },
-      { src: '/assets/brand/athena/Artboard%2013.jpg', width: 4000, height: 2300, code: 'ARTBOARD 13', label: 'Athena Gold Engraved Wristband & Brand Lockup' },
-      { src: '/assets/brand/athena/Artboard%2014.jpg', width: 4000, height: 1265, code: 'ARTBOARD 14', label: 'Athena Wide Brand Banner' },
-      { src: '/assets/brand/athena/Artboard%2015.jpg', width: 4000, height: 466, code: 'ARTBOARD 15', label: 'Athena Closing Tagline Banner' }
+      { src: '/assets/brand/athena/cover.webp', width: 1920, height: 1080, code: 'MAIN COVER', label: 'Athena Perfume Brand Overview' },
+      { src: '/assets/brand/athena/Artboard%201.webp', width: 1920, height: 1344, code: 'ARTBOARD 01', label: 'Athena Brand Story & Lockup' },
+      { src: '/assets/brand/athena/Artboard%202.webp', width: 1920, height: 1344, code: 'ARTBOARD 02', label: 'Athena Gold Crest Emblem & Wordmark' },
+      { src: '/assets/brand/athena/Artboard%203.webp', width: 1920, height: 1344, code: 'ARTBOARD 03', label: 'Athena Gold Perfume Bottle Showcase' },
+      { src: '/assets/brand/athena/Artboard%205.webp', width: 1920, height: 1344, code: 'ARTBOARD 05', label: 'Classical Athena Helmeted Statue Artwork' },
+      { src: '/assets/brand/athena/Artboard%206.webp', width: 1920, height: 531, code: 'ARTBOARD 06', label: 'Athena Classical Triptych Banner' },
+      { src: '/assets/brand/athena/Artboard%207.webp', width: 1920, height: 790, code: 'ARTBOARD 07', label: 'Athena Fragrance Notes & Botanical Ingredients' },
+      { src: '/assets/brand/athena/Artboard%208.webp', width: 1920, height: 224, code: 'ARTBOARD 08', label: 'Athena Repeating Crest Pattern Strip' },
+      { src: '/assets/brand/athena/Artboard%209.webp', width: 1920, height: 1271, code: 'ARTBOARD 09', label: 'Athena Box Packaging Dieline on Brocade' },
+      { src: '/assets/brand/athena/Artboard%2010.webp', width: 1920, height: 1113, code: 'ARTBOARD 10', label: 'Athena Perfume Box 3D Packaging Mockup' },
+      { src: '/assets/brand/athena/Artboard%2011.webp', width: 1920, height: 1113, code: 'ARTBOARD 11', label: 'Athena Bottle on Marble & Crest Swatch' },
+      { src: '/assets/brand/athena/Artboard%2012.webp', width: 1920, height: 1104, code: 'ARTBOARD 12', label: 'Athena Exterior Lightbox & Storefront Signage' },
+      { src: '/assets/brand/athena/Artboard%2013.webp', width: 1920, height: 1104, code: 'ARTBOARD 13', label: 'Athena Gold Engraved Wristband & Brand Lockup' },
+      { src: '/assets/brand/athena/Artboard%2014.webp', width: 1920, height: 607, code: 'ARTBOARD 14', label: 'Athena Wide Brand Banner' },
+      { src: '/assets/brand/athena/Artboard%2015.webp', width: 1920, height: 224, code: 'ARTBOARD 15', label: 'Athena Closing Tagline Banner' }
     ]
   },
   vectr: {
@@ -218,24 +218,24 @@ export const BRAND_CASE_STUDIES: Record<CaseStudyItem['id'], CaseStudyItem> = {
       'VECTR is a local hardware startup designing next-generation digital watches. Unlike conventional smartwatches cluttered with notification distractions or classic 1980s retro-style digital watches, VECTR combines modern architectural aesthetics with Memory-in-Pixel (MIP) display technology offering up to 30 days of battery life. Crafted with lightweight titanium and sapphire crystal, the timepiece is engineered for both everyday wear and outdoor activities.',
     deliverables: ['Logotype & Symbol', 'Smartwatch UI Mockup', 'Stationery & Guidelines'],
     cover: {
-      src: '/assets/brand/vectr/COVERWORK.jpg',
+      src: '/assets/brand/vectr/COVERWORK.webp',
       alt: 'VECTR smartwatch brand visual identity and mockup',
-      width: 4000,
-      height: 2666
+      width: 1920,
+      height: 1280
     },
     gallery: [
-      { src: '/assets/brand/vectr/Artboard%201.jpg', width: 8000, height: 4500, code: 'ARTBOARD 01', label: 'VECTR Brand Identity Opening Title Spread' },
-      { src: '/assets/brand/vectr/Artboard%202.jpg', width: 8000, height: 4500, code: 'ARTBOARD 02', label: 'Primary VECTR Logo Lockup on Dark Green' },
-      { src: '/assets/brand/vectr/Artboard%203.jpg', width: 8000, height: 4500, code: 'ARTBOARD 03', label: 'Brand Positioning, Philosophy & Logomark Architecture' },
-      { src: '/assets/brand/vectr/Artboard%204.jpg', width: 8000, height: 4500, code: 'ARTBOARD 04', label: 'Smartwatch Hardware Close-Up & Brand Statement' },
-      { src: '/assets/brand/vectr/Artboard%205.jpg', width: 8000, height: 4500, code: 'ARTBOARD 05', label: 'VECTR Logo Construction Grid' },
-      { src: '/assets/brand/vectr/Artboard%206.jpg', width: 8000, height: 4500, code: 'ARTBOARD 06', label: 'VECTR Color Palette System' },
-      { src: '/assets/brand/vectr/Artboard%207.jpg', width: 8000, height: 4500, code: 'ARTBOARD 07', label: 'VECTR Logo on Brand Gradient' },
-      { src: '/assets/brand/vectr/Artboard%208.jpg', width: 8000, height: 4500, code: 'ARTBOARD 08', label: 'VECTR Business Card Stationery Mockup' },
-      { src: '/assets/brand/vectr/Artboard%209.jpg', width: 8000, height: 4500, code: 'ARTBOARD 09', label: 'Smartwatch Wrist Display & Social Profile Card' },
-      { src: '/assets/brand/vectr/Artboard%2010.jpg', width: 8000, height: 4500, code: 'ARTBOARD 10', label: 'MIP Watch Face & Standalone 12-Ray Mark' },
-      { src: '/assets/brand/vectr/Artboard%2011.jpg', width: 8000, height: 4500, code: 'ARTBOARD 11', label: 'VECTR T-Shirt Apparel Merch Mockup' },
-      { src: '/assets/brand/vectr/Artboard%2012.jpg', width: 8000, height: 4500, code: 'ARTBOARD 12', label: 'Closing VECTR 12-Ray Emblem Spread' }
+      { src: '/assets/brand/vectr/Artboard%201.webp', width: 1920, height: 1080, code: 'ARTBOARD 01', label: 'VECTR Brand Identity Opening Title Spread' },
+      { src: '/assets/brand/vectr/Artboard%202.webp', width: 1920, height: 1080, code: 'ARTBOARD 02', label: 'Primary VECTR Logo Lockup on Dark Green' },
+      { src: '/assets/brand/vectr/Artboard%203.webp', width: 1920, height: 1080, code: 'ARTBOARD 03', label: 'Brand Positioning, Philosophy & Logomark Architecture' },
+      { src: '/assets/brand/vectr/Artboard%204.webp', width: 1920, height: 1080, code: 'ARTBOARD 04', label: 'Smartwatch Hardware Close-Up & Brand Statement' },
+      { src: '/assets/brand/vectr/Artboard%205.webp', width: 1920, height: 1080, code: 'ARTBOARD 05', label: 'VECTR Logo Construction Grid' },
+      { src: '/assets/brand/vectr/Artboard%206.webp', width: 1920, height: 1080, code: 'ARTBOARD 06', label: 'VECTR Color Palette System' },
+      { src: '/assets/brand/vectr/Artboard%207.webp', width: 1920, height: 1080, code: 'ARTBOARD 07', label: 'VECTR Logo on Brand Gradient' },
+      { src: '/assets/brand/vectr/Artboard%208.webp', width: 1920, height: 1080, code: 'ARTBOARD 08', label: 'VECTR Business Card Stationery Mockup' },
+      { src: '/assets/brand/vectr/Artboard%209.webp', width: 1920, height: 1080, code: 'ARTBOARD 09', label: 'Smartwatch Wrist Display & Social Profile Card' },
+      { src: '/assets/brand/vectr/Artboard%2010.webp', width: 1920, height: 1080, code: 'ARTBOARD 10', label: 'MIP Watch Face & Standalone 12-Ray Mark' },
+      { src: '/assets/brand/vectr/Artboard%2011.webp', width: 1920, height: 1080, code: 'ARTBOARD 11', label: 'VECTR T-Shirt Apparel Merch Mockup' },
+      { src: '/assets/brand/vectr/Artboard%2012.webp', width: 1920, height: 1080, code: 'ARTBOARD 12', label: 'Closing VECTR 12-Ray Emblem Spread' }
     ]
   },
   coralis: {
@@ -247,27 +247,27 @@ export const BRAND_CASE_STUDIES: Record<CaseStudyItem['id'], CaseStudyItem> = {
       'CORALIS is a contemporary clothing and streetwear brand built on bold self-expression and fluid movement. Blending organic, coral-inspired graphics with sharp, structured apparel design and a fearless crimson-magenta palette, CORALIS creates statement pieces crafted for confident individuals who refuse to blend into the crowd.',
     deliverables: ['Streetwear Mark', 'Apparel Graphics', 'Neon Signage & Keychain'],
     cover: {
-      src: '/assets/brand/coralis/COVERMARK.jpg',
+      src: '/assets/brand/coralis/COVERMARK.webp',
       alt: 'Coralis streetwear neon signage and apparel showcase',
-      width: 2000,
-      height: 1400
+      width: 1920,
+      height: 1344
     },
     gallery: [
-      { src: '/assets/brand/coralis/Artboard%201.jpg', width: 2000, height: 1400, code: 'ARTBOARD 01', label: 'Oversized Cream T-Shirt Back-Print & White Lockup' },
-      { src: '/assets/brand/coralis/Artboard%202.jpg', width: 8334, height: 5834, code: 'ARTBOARD 02', label: 'CORALIS Logo Color Variations on Crimson, Charcoal & White' },
-      { src: '/assets/brand/coralis/Artboard%203.jpg', width: 8334, height: 5834, code: 'ARTBOARD 03', label: 'CORALIS Logo Grid & Clear-Space Guidelines' },
-      { src: '/assets/brand/coralis/Artboard%204.jpg', width: 8334, height: 5834, code: 'ARTBOARD 04', label: 'Brand Mark Anatomy, Stacked Wordmark & Checker Motif' },
-      { src: '/assets/brand/coralis/Artboard%205.jpg', width: 8334, height: 1563, code: 'ARTBOARD 05', label: 'Organic Coral Graphic Divider Strip' },
-      { src: '/assets/brand/coralis/Artboard%206.jpg', width: 8334, height: 5834, code: 'ARTBOARD 06', label: 'Six-Panel Brand Applications Grid' },
-      { src: '/assets/brand/coralis/Artboard%207.jpg', width: 8334, height: 2917, code: 'ARTBOARD 07', label: 'Color-Blocked Crimson and White Hoodie Banner' },
-      { src: '/assets/brand/coralis/Artboard%208.jpg', width: 8334, height: 5834, code: 'ARTBOARD 08', label: 'White T-Shirt & Colorblock Cap Mockup' },
-      { src: '/assets/brand/coralis/Artboard%209.jpg', width: 8334, height: 5834, code: 'ARTBOARD 09', label: 'Drawstring Bag, Branded Socks & Coral Emblem Split' },
-      { src: '/assets/brand/coralis/Artboard%2010.jpg', width: 8334, height: 5834, code: 'ARTBOARD 10', label: 'Patterned Wrapping Paper & Logo Sticker Mockup' },
-      { src: '/assets/brand/coralis/Artboard%2011.jpg', width: 8334, height: 5834, code: 'ARTBOARD 11', label: 'Illuminated Exterior Storefront Lightbox Signage' },
-      { src: '/assets/brand/coralis/Artboard%2012.jpg', width: 8334, height: 5834, code: 'ARTBOARD 12', label: 'Patterned Leather Keychain Strap Mockups' },
-      { src: '/assets/brand/coralis/Artboard%2013.jpg', width: 8334, height: 5835, code: 'ARTBOARD 13', label: 'Branded Smartwatch Face & Crimson Casing Mockup' },
-      { src: '/assets/brand/coralis/Artboard%2014.jpg', width: 8334, height: 5835, code: 'ARTBOARD 14', label: 'Shipping Box & Coral-Patterned Packaging Tape Mockup' },
-      { src: '/assets/brand/coralis/Artboard%2015.jpg', width: 8334, height: 5835, code: 'ARTBOARD 15', label: 'Closing Triple CORALIS Lockup Spread' }
+      { src: '/assets/brand/coralis/Artboard%201.webp', width: 1920, height: 1344, code: 'ARTBOARD 01', label: 'Oversized Cream T-Shirt Back-Print & White Lockup' },
+      { src: '/assets/brand/coralis/Artboard%202.webp', width: 1920, height: 1344, code: 'ARTBOARD 02', label: 'CORALIS Logo Color Variations on Crimson, Charcoal & White' },
+      { src: '/assets/brand/coralis/Artboard%203.webp', width: 1920, height: 1344, code: 'ARTBOARD 03', label: 'CORALIS Logo Grid & Clear-Space Guidelines' },
+      { src: '/assets/brand/coralis/Artboard%204.webp', width: 1920, height: 1344, code: 'ARTBOARD 04', label: 'Brand Mark Anatomy, Stacked Wordmark & Checker Motif' },
+      { src: '/assets/brand/coralis/Artboard%205.webp', width: 1920, height: 360, code: 'ARTBOARD 05', label: 'Organic Coral Graphic Divider Strip' },
+      { src: '/assets/brand/coralis/Artboard%206.webp', width: 1920, height: 1344, code: 'ARTBOARD 06', label: 'Six-Panel Brand Applications Grid' },
+      { src: '/assets/brand/coralis/Artboard%207.webp', width: 1920, height: 672, code: 'ARTBOARD 07', label: 'Color-Blocked Crimson and White Hoodie Banner' },
+      { src: '/assets/brand/coralis/Artboard%208.webp', width: 1920, height: 1344, code: 'ARTBOARD 08', label: 'White T-Shirt & Colorblock Cap Mockup' },
+      { src: '/assets/brand/coralis/Artboard%209.webp', width: 1920, height: 1344, code: 'ARTBOARD 09', label: 'Drawstring Bag, Branded Socks & Coral Emblem Split' },
+      { src: '/assets/brand/coralis/Artboard%2010.webp', width: 1920, height: 1344, code: 'ARTBOARD 10', label: 'Patterned Wrapping Paper & Logo Sticker Mockup' },
+      { src: '/assets/brand/coralis/Artboard%2011.webp', width: 1920, height: 1344, code: 'ARTBOARD 11', label: 'Illuminated Exterior Storefront Lightbox Signage' },
+      { src: '/assets/brand/coralis/Artboard%2012.webp', width: 1920, height: 1344, code: 'ARTBOARD 12', label: 'Patterned Leather Keychain Strap Mockups' },
+      { src: '/assets/brand/coralis/Artboard%2013.webp', width: 1920, height: 1344, code: 'ARTBOARD 13', label: 'Branded Smartwatch Face & Crimson Casing Mockup' },
+      { src: '/assets/brand/coralis/Artboard%2014.webp', width: 1920, height: 1344, code: 'ARTBOARD 14', label: 'Shipping Box & Coral-Patterned Packaging Tape Mockup' },
+      { src: '/assets/brand/coralis/Artboard%2015.webp', width: 1920, height: 1344, code: 'ARTBOARD 15', label: 'Closing Triple CORALIS Lockup Spread' }
     ]
   },
   trackr: {
@@ -279,26 +279,26 @@ export const BRAND_CASE_STUDIES: Record<CaseStudyItem['id'], CaseStudyItem> = {
       'Trackr® - Built for momentum. Designed around the core ethos "Track every stride, own every mile," this visual identity captures speed, endurance, and athletic precision. The custom slanted logotype features a sharp, aerodynamic leading edge on the "t" to symbolize continuous forward motion crafted for high legibility across running apparel, wearable tech, and digital platforms.',
     deliverables: ['Sport Logo Mark', 'App Icon & UI Preview', 'Tumbler & Campaign'],
     cover: {
-      src: '/assets/brand/trackr/cover.jpg',
+      src: '/assets/brand/trackr/cover.webp',
       alt: 'Trackr running brand campaign visual and merchandise',
       width: 1400,
       height: 1338
     },
     gallery: [
-      { src: '/assets/brand/trackr/Artboard%201.jpg', width: 1400, height: 1338, code: 'ARTBOARD 01', label: 'Trackr Runner Hero & Brand Introduction' },
-      { src: '/assets/brand/trackr/Artboard%202.jpg', width: 1400, height: 1000, code: 'ARTBOARD 02', label: 'Trackr Wordmark Construction Grid' },
-      { src: '/assets/brand/trackr/Artboard%203.jpg', width: 1400, height: 705, code: 'ARTBOARD 03', label: 'Trackr Color Palette System' },
-      { src: '/assets/brand/trackr/Artboard%204.jpg', width: 1400, height: 702, code: 'ARTBOARD 04', label: 'Trackr Typography System Specimen' },
-      { src: '/assets/brand/trackr/Artboard%205.jpg', width: 1400, height: 1001, code: 'ARTBOARD 05', label: 'Monogram Icon Grid & App Icon Color Variants' },
-      { src: '/assets/brand/trackr/Artboard%206.jpg', width: 1400, height: 641, code: 'ARTBOARD 06', label: 'Primary Trackr Wordmark Banner on Olive Brown' },
-      { src: '/assets/brand/trackr/Artboard%207.jpg', width: 1400, height: 760, code: 'ARTBOARD 07', label: 'iOS App Icon & Smartphone Home Screen Mockup' },
-      { src: '/assets/brand/trackr/Artboard%208.jpg', width: 1400, height: 760, code: 'ARTBOARD 08', label: 'Runner Campaign & Elevation Route Graphic' },
-      { src: '/assets/brand/trackr/Artboard%209.jpg', width: 1400, height: 760, code: 'ARTBOARD 09', label: 'Brand Values & Hurdler Editorial Spread' },
-      { src: '/assets/brand/trackr/Artboard%2010.jpg', width: 1400, height: 760, code: 'ARTBOARD 10', label: 'Trackr Pace & Stride Campaign Split' },
-      { src: '/assets/brand/trackr/Artboard%2011.jpg', width: 1400, height: 760, code: 'ARTBOARD 11', label: 'GPS Run Telemetry Summary Card UI' },
-      { src: '/assets/brand/trackr/Artboard%2012.jpg', width: 1400, height: 760, code: 'ARTBOARD 12', label: 'Cream T-Shirt & Canvas Tote Bag Merch Mockup' },
-      { src: '/assets/brand/trackr/Artboard%2013.jpg', width: 1400, height: 760, code: 'ARTBOARD 13', label: 'Matte Olive Insulated Tumbler Bottle Mockup' },
-      { src: '/assets/brand/trackr/Artboard%2014.jpg', width: 1400, height: 760, code: 'ARTBOARD 14', label: 'Embroidered Bucket Hats & Closing Trackr Wordmark Spread' }
+      { src: '/assets/brand/trackr/Artboard%201.webp', width: 1400, height: 1338, code: 'ARTBOARD 01', label: 'Trackr Runner Hero & Brand Introduction' },
+      { src: '/assets/brand/trackr/Artboard%202.webp', width: 1400, height: 1000, code: 'ARTBOARD 02', label: 'Trackr Wordmark Construction Grid' },
+      { src: '/assets/brand/trackr/Artboard%203.webp', width: 1400, height: 705, code: 'ARTBOARD 03', label: 'Trackr Color Palette System' },
+      { src: '/assets/brand/trackr/Artboard%204.webp', width: 1400, height: 702, code: 'ARTBOARD 04', label: 'Trackr Typography System Specimen' },
+      { src: '/assets/brand/trackr/Artboard%205.webp', width: 1400, height: 1001, code: 'ARTBOARD 05', label: 'Monogram Icon Grid & App Icon Color Variants' },
+      { src: '/assets/brand/trackr/Artboard%206.webp', width: 1400, height: 641, code: 'ARTBOARD 06', label: 'Primary Trackr Wordmark Banner on Olive Brown' },
+      { src: '/assets/brand/trackr/Artboard%207.webp', width: 1400, height: 760, code: 'ARTBOARD 07', label: 'iOS App Icon & Smartphone Home Screen Mockup' },
+      { src: '/assets/brand/trackr/Artboard%208.webp', width: 1400, height: 760, code: 'ARTBOARD 08', label: 'Runner Campaign & Elevation Route Graphic' },
+      { src: '/assets/brand/trackr/Artboard%209.webp', width: 1400, height: 760, code: 'ARTBOARD 09', label: 'Brand Values & Hurdler Editorial Spread' },
+      { src: '/assets/brand/trackr/Artboard%2010.webp', width: 1400, height: 760, code: 'ARTBOARD 10', label: 'Trackr Pace & Stride Campaign Split' },
+      { src: '/assets/brand/trackr/Artboard%2011.webp', width: 1400, height: 760, code: 'ARTBOARD 11', label: 'GPS Run Telemetry Summary Card UI' },
+      { src: '/assets/brand/trackr/Artboard%2012.webp', width: 1400, height: 760, code: 'ARTBOARD 12', label: 'Cream T-Shirt & Canvas Tote Bag Merch Mockup' },
+      { src: '/assets/brand/trackr/Artboard%2013.webp', width: 1400, height: 760, code: 'ARTBOARD 13', label: 'Matte Olive Insulated Tumbler Bottle Mockup' },
+      { src: '/assets/brand/trackr/Artboard%2014.webp', width: 1400, height: 760, code: 'ARTBOARD 14', label: 'Embroidered Bucket Hats & Closing Trackr Wordmark Spread' }
     ]
   },
   terrakin: {
@@ -310,23 +310,23 @@ export const BRAND_CASE_STUDIES: Record<CaseStudyItem['id'], CaseStudyItem> = {
       'Terra Kin is a specialty coffee sanctuary built at the intersection of regenerative stewardship and intentional hospitality. Deriving its identity from Terra (earth) and Kin (family), the brand represents a generational pact to honor the soil while nurturing the communities gathered around it. From direct-trade beans to eco-conscious brewing methods, Terra Kin transforms the daily coffee ritual into an active expression of care for the planet and the people who share it.',
     deliverables: ['Logo & Wordmark', 'Visual Guidelines', 'Signage & Collateral'],
     cover: {
-      src: '/assets/brand/terrakin/cover.jpg',
+      src: '/assets/brand/terrakin/cover.webp',
       alt: 'Terrakin specialty coffee brand identity lightbox signage',
-      width: 6000,
-      height: 4500
+      width: 1920,
+      height: 1440
     },
     gallery: [
-      { src: '/assets/brand/terrakin/Artboard%201.jpg', width: 2000, height: 1400, code: 'ARTBOARD 01', label: 'Terrakin Hero Identity & Botanical Backdrop' },
-      { src: '/assets/brand/terrakin/Artboard%202.jpg', width: 8334, height: 3399, code: 'ARTBOARD 02', label: 'Terrakin Brand Description & Brand Purpose' },
-      { src: '/assets/brand/terrakin/Artboard%203.jpg', width: 8334, height: 5770, code: 'ARTBOARD 03', label: 'Terrakin Brand Visual Spread 03' },
-      { src: '/assets/brand/terrakin/Artboard%204.jpg', width: 8334, height: 5770, code: 'ARTBOARD 04', label: 'Terrakin Brand Visual Spread 04' },
-      { src: '/assets/brand/terrakin/Artboard%205.jpg', width: 8334, height: 3165, code: 'ARTBOARD 05', label: 'Terrakin Brand Visual Banner 05' },
-      { src: '/assets/brand/terrakin/Artboard%206.jpg', width: 8334, height: 5848, code: 'ARTBOARD 06', label: 'Terrakin Brand Application Spread 06' },
-      { src: '/assets/brand/terrakin/Artboard%207.jpg', width: 8334, height: 5848, code: 'ARTBOARD 07', label: 'Terrakin Brand Application Spread 07' },
-      { src: '/assets/brand/terrakin/Artboard%208.jpg', width: 8334, height: 5848, code: 'ARTBOARD 08', label: 'Terrakin Brand Application Spread 08' },
-      { src: '/assets/brand/terrakin/Artboard%209.jpg', width: 8334, height: 5847, code: 'ARTBOARD 09', label: 'Terrakin Brand Application Spread 09' },
-      { src: '/assets/brand/terrakin/Artboard%2010.jpg', width: 8334, height: 5847, code: 'ARTBOARD 10', label: 'Terrakin Brand Application Spread 10' },
-      { src: '/assets/brand/terrakin/Artboard%2011.jpg', width: 8334, height: 5847, code: 'ARTBOARD 11', label: 'Terrakin Closing Brand Spread 11' }
+      { src: '/assets/brand/terrakin/Artboard%201.webp', width: 1920, height: 1344, code: 'ARTBOARD 01', label: 'Terrakin Hero Identity & Botanical Backdrop' },
+      { src: '/assets/brand/terrakin/Artboard%202.webp', width: 1920, height: 783, code: 'ARTBOARD 02', label: 'Terrakin Brand Description & Brand Purpose' },
+      { src: '/assets/brand/terrakin/Artboard%203.webp', width: 1920, height: 1329, code: 'ARTBOARD 03', label: 'Terrakin Brand Visual Spread 03' },
+      { src: '/assets/brand/terrakin/Artboard%204.webp', width: 1920, height: 1329, code: 'ARTBOARD 04', label: 'Terrakin Brand Visual Spread 04' },
+      { src: '/assets/brand/terrakin/Artboard%205.webp', width: 1920, height: 729, code: 'ARTBOARD 05', label: 'Terrakin Brand Visual Banner 05' },
+      { src: '/assets/brand/terrakin/Artboard%206.webp', width: 1920, height: 1347, code: 'ARTBOARD 06', label: 'Terrakin Brand Application Spread 06' },
+      { src: '/assets/brand/terrakin/Artboard%207.webp', width: 1920, height: 1347, code: 'ARTBOARD 07', label: 'Terrakin Brand Application Spread 07' },
+      { src: '/assets/brand/terrakin/Artboard%208.webp', width: 1920, height: 1347, code: 'ARTBOARD 08', label: 'Terrakin Brand Application Spread 08' },
+      { src: '/assets/brand/terrakin/Artboard%209.webp', width: 1920, height: 1347, code: 'ARTBOARD 09', label: 'Terrakin Brand Application Spread 09' },
+      { src: '/assets/brand/terrakin/Artboard%2010.webp', width: 1920, height: 1347, code: 'ARTBOARD 10', label: 'Terrakin Brand Application Spread 10' },
+      { src: '/assets/brand/terrakin/Artboard%2011.webp', width: 1920, height: 1347, code: 'ARTBOARD 11', label: 'Terrakin Closing Brand Spread 11' }
     ]
   },
   nginep: {
@@ -338,24 +338,24 @@ export const BRAND_CASE_STUDIES: Record<CaseStudyItem['id'], CaseStudyItem> = {
       'NGINEP is an integrated hospitality destination that combines the luxury of outdoor living with the warmth of an artisan culinary space. Built around the philosophy of "Escape, Unwind, and Connect," NGINEP offers a serene retreat from urban life for travelers, families, and communities seeking raw natural beauty paired with modern comforts.',
     deliverables: ['Logo & Emblem', 'Visual Guidelines', 'Hospitality Collateral'],
     cover: {
-      src: '/assets/brand/nginep/cover.jpg',
+      src: '/assets/brand/nginep/cover.webp',
       alt: 'Nginep glamping and cafe brand identity emblem',
-      width: 2000,
-      height: 1301
+      width: 1920,
+      height: 1249
     },
     gallery: [
-      { src: '/assets/brand/nginep/1.jpg', width: 2000, height: 1400, code: 'SLIDE 01', label: 'Nginep Glamping & Cafe Hero Emblem' },
-      { src: '/assets/brand/nginep/2.jpg', width: 2000, height: 805, code: 'SLIDE 02', label: 'Nginep About Us & Philosophy' },
-      { src: '/assets/brand/nginep/3.jpg', width: 2000, height: 1149, code: 'SLIDE 03', label: 'Nginep Brand Presentation 03' },
-      { src: '/assets/brand/nginep/4.jpg', width: 2000, height: 1149, code: 'SLIDE 04', label: 'Nginep Brand Presentation 04' },
-      { src: '/assets/brand/nginep/5.jpg', width: 2000, height: 1400, code: 'SLIDE 05', label: 'Nginep Brand Presentation 05' },
-      { src: '/assets/brand/nginep/6.jpg', width: 2000, height: 1400, code: 'SLIDE 06', label: 'Nginep Brand Presentation 06' },
-      { src: '/assets/brand/nginep/7.jpg', width: 2000, height: 1149, code: 'SLIDE 07', label: 'Nginep Brand Presentation 07' },
-      { src: '/assets/brand/nginep/8.jpg', width: 2000, height: 308, code: 'SLIDE 08', label: 'Nginep Wide Identity Strip 08' },
-      { src: '/assets/brand/nginep/9.jpg', width: 2000, height: 1024, code: 'SLIDE 09', label: 'Nginep Brand Presentation 09' },
-      { src: '/assets/brand/nginep/10.jpg', width: 2000, height: 1404, code: 'SLIDE 10', label: 'Nginep Brand Presentation 10' },
-      { src: '/assets/brand/nginep/11.jpg', width: 2000, height: 1404, code: 'SLIDE 11', label: 'Nginep Brand Presentation 11' },
-      { src: '/assets/brand/nginep/12.jpg', width: 2000, height: 1301, code: 'SLIDE 12', label: 'Nginep Closing Brand Presentation 12' }
+      { src: '/assets/brand/nginep/1.webp', width: 1920, height: 1344, code: 'SLIDE 01', label: 'Nginep Glamping & Cafe Hero Emblem' },
+      { src: '/assets/brand/nginep/2.webp', width: 1920, height: 773, code: 'SLIDE 02', label: 'Nginep About Us & Philosophy' },
+      { src: '/assets/brand/nginep/3.webp', width: 1920, height: 1103, code: 'SLIDE 03', label: 'Nginep Brand Presentation 03' },
+      { src: '/assets/brand/nginep/4.webp', width: 1920, height: 1103, code: 'SLIDE 04', label: 'Nginep Brand Presentation 04' },
+      { src: '/assets/brand/nginep/5.webp', width: 1920, height: 1344, code: 'SLIDE 05', label: 'Nginep Brand Presentation 05' },
+      { src: '/assets/brand/nginep/6.webp', width: 1920, height: 1344, code: 'SLIDE 06', label: 'Nginep Brand Presentation 06' },
+      { src: '/assets/brand/nginep/7.webp', width: 1920, height: 1103, code: 'SLIDE 07', label: 'Nginep Brand Presentation 07' },
+      { src: '/assets/brand/nginep/8.webp', width: 1920, height: 296, code: 'SLIDE 08', label: 'Nginep Wide Identity Strip 08' },
+      { src: '/assets/brand/nginep/9.webp', width: 1920, height: 983, code: 'SLIDE 09', label: 'Nginep Brand Presentation 09' },
+      { src: '/assets/brand/nginep/10.webp', width: 1920, height: 1348, code: 'SLIDE 10', label: 'Nginep Brand Presentation 10' },
+      { src: '/assets/brand/nginep/11.webp', width: 1920, height: 1348, code: 'SLIDE 11', label: 'Nginep Brand Presentation 11' },
+      { src: '/assets/brand/nginep/12.webp', width: 1920, height: 1249, code: 'SLIDE 12', label: 'Nginep Closing Brand Presentation 12' }
     ]
   }
 };
@@ -380,15 +380,15 @@ export const SOCIAL_BRANDS: Record<SocialBrandItem['id'], SocialBrandItem> = {
       height: 1920
     },
     posts: [
-      { type: 'image', src: '/assets/social/moodcha/Artboard%201.jpg', fileLabel: 'Artboard 1.jpg', title: 'Moodcha - Feed Post 01 (Artboard 1)', alt: 'Moodcha Instagram post 1 (Artboard 1)', meta: '/assets/social/moodcha/Artboard 1.jpg (1080 x 1440 ratio / 3:4)', ratio: '3/4', width: 1080, height: 1440 },
+      { type: 'image', src: '/assets/social/moodcha/Artboard%201.webp', fileLabel: 'Artboard 1.webp', title: 'Moodcha - Feed Post 01 (Artboard 1)', alt: 'Moodcha Instagram post 1 (Artboard 1)', meta: '/assets/social/moodcha/Artboard 1.webp (1080 x 1440 ratio / 3:4)', ratio: '3/4', width: 1920, height: 2560 },
       { type: 'video', src: '/assets/social/moodcha/Artboard%202.mp4', fileLabel: 'Artboard 2.mp4', title: 'Moodcha - Feed Post 02 (Artboard 2)', alt: 'Moodcha Instagram motion post 2 (Artboard 2)', meta: '/assets/social/moodcha/Artboard 2.mp4 (1440 x 1920 px, 3:4 MP4)', ratio: '3/4', width: 1440, height: 1920 },
-      { type: 'image', src: '/assets/social/moodcha/Artboard%203.jpg', fileLabel: 'Artboard 3.jpg', title: 'Moodcha - Feed Post 03 (Artboard 3)', alt: 'Moodcha Instagram post 3 (Artboard 3)', meta: '/assets/social/moodcha/Artboard 3.jpg (1080 x 1440 ratio / 3:4)', ratio: '3/4', width: 1080, height: 1440 },
-      { type: 'image', src: '/assets/social/moodcha/Artboard%204.jpg', fileLabel: 'Artboard 4.jpg', title: 'Moodcha - Feed Post 04 (Artboard 4)', alt: 'Moodcha Instagram post 4 (Artboard 4)', meta: '/assets/social/moodcha/Artboard 4.jpg (1080 x 1440 ratio / 3:4)', ratio: '3/4', width: 1080, height: 1440 },
-      { type: 'image', src: '/assets/social/moodcha/Artboard%205.jpg', fileLabel: 'Artboard 5.jpg', title: 'Moodcha - Feed Post 05 (Artboard 5)', alt: 'Moodcha Instagram post 5 (Artboard 5)', meta: '/assets/social/moodcha/Artboard 5.jpg (1080 x 1440 ratio / 3:4)', ratio: '3/4', width: 1080, height: 1440 },
-      { type: 'image', src: '/assets/social/moodcha/Artboard%206.jpg', fileLabel: 'Artboard 6.jpg', title: 'Moodcha - Feed Post 06 (Artboard 6)', alt: 'Moodcha Instagram post 6 (Artboard 6)', meta: '/assets/social/moodcha/Artboard 6.jpg (1080 x 1440 ratio / 3:4)', ratio: '3/4', width: 1080, height: 1440 },
-      { type: 'image', src: '/assets/social/moodcha/Artboard%207.jpg', fileLabel: 'Artboard 7.jpg', title: 'Moodcha - Feed Post 07 (Artboard 7)', alt: 'Moodcha Instagram post 7 (Artboard 7)', meta: '/assets/social/moodcha/Artboard 7.jpg (1080 x 1440 ratio / 3:4)', ratio: '3/4', width: 1080, height: 1440 },
+      { type: 'image', src: '/assets/social/moodcha/Artboard%203.webp', fileLabel: 'Artboard 3.webp', title: 'Moodcha - Feed Post 03 (Artboard 3)', alt: 'Moodcha Instagram post 3 (Artboard 3)', meta: '/assets/social/moodcha/Artboard 3.webp (1080 x 1440 ratio / 3:4)', ratio: '3/4', width: 1920, height: 2560 },
+      { type: 'image', src: '/assets/social/moodcha/Artboard%204.webp', fileLabel: 'Artboard 4.webp', title: 'Moodcha - Feed Post 04 (Artboard 4)', alt: 'Moodcha Instagram post 4 (Artboard 4)', meta: '/assets/social/moodcha/Artboard 4.webp (1080 x 1440 ratio / 3:4)', ratio: '3/4', width: 1920, height: 2560 },
+      { type: 'image', src: '/assets/social/moodcha/Artboard%205.webp', fileLabel: 'Artboard 5.webp', title: 'Moodcha - Feed Post 05 (Artboard 5)', alt: 'Moodcha Instagram post 5 (Artboard 5)', meta: '/assets/social/moodcha/Artboard 5.webp (1080 x 1440 ratio / 3:4)', ratio: '3/4', width: 1920, height: 2560 },
+      { type: 'image', src: '/assets/social/moodcha/Artboard%206.webp', fileLabel: 'Artboard 6.webp', title: 'Moodcha - Feed Post 06 (Artboard 6)', alt: 'Moodcha Instagram post 6 (Artboard 6)', meta: '/assets/social/moodcha/Artboard 6.webp (1080 x 1440 ratio / 3:4)', ratio: '3/4', width: 1920, height: 2560 },
+      { type: 'image', src: '/assets/social/moodcha/Artboard%207.webp', fileLabel: 'Artboard 7.webp', title: 'Moodcha - Feed Post 07 (Artboard 7)', alt: 'Moodcha Instagram post 7 (Artboard 7)', meta: '/assets/social/moodcha/Artboard 7.webp (1080 x 1440 ratio / 3:4)', ratio: '3/4', width: 1920, height: 2560 },
       { type: 'video', src: '/assets/social/moodcha/Artboard%208.mp4', fileLabel: 'Artboard 8.mp4', title: 'Moodcha - Feed Post 08 (Artboard 8)', alt: 'Moodcha Instagram motion post 8 (Artboard 8)', meta: '/assets/social/moodcha/Artboard 8.mp4 (1440 x 1920 px, 3:4 MP4)', ratio: '3/4', width: 1440, height: 1920 },
-      { type: 'image', src: '/assets/social/moodcha/Artboard%209.jpg', fileLabel: 'Artboard 9.jpg', title: 'Moodcha - Feed Post 09 (Artboard 9)', alt: 'Moodcha Instagram post 9 (Artboard 9)', meta: '/assets/social/moodcha/Artboard 9.jpg (1080 x 1440 ratio / 3:4)', ratio: '3/4', width: 1080, height: 1440 }
+      { type: 'image', src: '/assets/social/moodcha/Artboard%209.webp', fileLabel: 'Artboard 9.webp', title: 'Moodcha - Feed Post 09 (Artboard 9)', alt: 'Moodcha Instagram post 9 (Artboard 9)', meta: '/assets/social/moodcha/Artboard 9.webp (1080 x 1440 ratio / 3:4)', ratio: '3/4', width: 1920, height: 2560 }
     ]
   },
   'maki-maki': {
@@ -410,15 +410,15 @@ export const SOCIAL_BRANDS: Record<SocialBrandItem['id'], SocialBrandItem> = {
       height: 1920
     },
     posts: [
-      { type: 'image', src: '/assets/social/maki-maki/Artboard%201.png', fileLabel: 'Artboard 1.png', title: 'Maki-Maki - Feed Post 01 (Artboard 1)', alt: 'Maki-Maki Instagram post 1 (Artboard 1)', meta: '/assets/social/maki-maki/Artboard 1.png (1080 x 1440 ratio / 3:4)', ratio: '3/4', width: 1080, height: 1440 },
+      { type: 'image', src: '/assets/social/maki-maki/Artboard%201.webp', fileLabel: 'Artboard 1.webp', title: 'Maki-Maki - Feed Post 01 (Artboard 1)', alt: 'Maki-Maki Instagram post 1 (Artboard 1)', meta: '/assets/social/maki-maki/Artboard 1.webp (1080 x 1440 ratio / 3:4)', ratio: '3/4', width: 1920, height: 2560 },
       { type: 'video', src: '/assets/social/maki-maki/Artboard%202.mp4', fileLabel: 'Artboard 2.mp4', title: 'Maki-Maki - Feed Post 02 (Artboard 2)', alt: 'Maki-Maki Instagram motion post 2 (Artboard 2)', meta: '/assets/social/maki-maki/Artboard 2.mp4 (1440 x 1920 px, 3:4 MP4)', ratio: '3/4', width: 1440, height: 1920 },
-      { type: 'image', src: '/assets/social/maki-maki/Artboard%203.png', fileLabel: 'Artboard 3.png', title: 'Maki-Maki - Feed Post 03 (Artboard 3)', alt: 'Maki-Maki Instagram post 3 (Artboard 3)', meta: '/assets/social/maki-maki/Artboard 3.png (1080 x 1440 ratio / 3:4)', ratio: '3/4', width: 1080, height: 1440 },
-      { type: 'image', src: '/assets/social/maki-maki/Artboard%204.png', fileLabel: 'Artboard 4.png', title: 'Maki-Maki - Feed Post 04 (Artboard 4)', alt: 'Maki-Maki Instagram post 4 (Artboard 4)', meta: '/assets/social/maki-maki/Artboard 4.png (1080 x 1440 ratio / 3:4)', ratio: '3/4', width: 1080, height: 1440 },
-      { type: 'image', src: '/assets/social/maki-maki/Artboard%205.png', fileLabel: 'Artboard 5.png', title: 'Maki-Maki - Feed Post 05 (Artboard 5)', alt: 'Maki-Maki Instagram post 5 (Artboard 5)', meta: '/assets/social/maki-maki/Artboard 5.png (1080 x 1440 ratio / 3:4)', ratio: '3/4', width: 1080, height: 1440 },
-      { type: 'image', src: '/assets/social/maki-maki/Artboard%206.png', fileLabel: 'Artboard 6.png', title: 'Maki-Maki - Feed Post 06 (Artboard 6)', alt: 'Maki-Maki Instagram post 6 (Artboard 6)', meta: '/assets/social/maki-maki/Artboard 6.png (1080 x 1440 ratio / 3:4)', ratio: '3/4', width: 1080, height: 1440 },
-      { type: 'image', src: '/assets/social/maki-maki/Artboard%207.png', fileLabel: 'Artboard 7.png', title: 'Maki-Maki - Feed Post 07 (Artboard 7)', alt: 'Maki-Maki Instagram post 7 (Artboard 7)', meta: '/assets/social/maki-maki/Artboard 7.png (1080 x 1440 ratio / 3:4)', ratio: '3/4', width: 1080, height: 1440 },
+      { type: 'image', src: '/assets/social/maki-maki/Artboard%203.webp', fileLabel: 'Artboard 3.webp', title: 'Maki-Maki - Feed Post 03 (Artboard 3)', alt: 'Maki-Maki Instagram post 3 (Artboard 3)', meta: '/assets/social/maki-maki/Artboard 3.webp (1080 x 1440 ratio / 3:4)', ratio: '3/4', width: 1920, height: 2560 },
+      { type: 'image', src: '/assets/social/maki-maki/Artboard%204.webp', fileLabel: 'Artboard 4.webp', title: 'Maki-Maki - Feed Post 04 (Artboard 4)', alt: 'Maki-Maki Instagram post 4 (Artboard 4)', meta: '/assets/social/maki-maki/Artboard 4.webp (1080 x 1440 ratio / 3:4)', ratio: '3/4', width: 1920, height: 2560 },
+      { type: 'image', src: '/assets/social/maki-maki/Artboard%205.webp', fileLabel: 'Artboard 5.webp', title: 'Maki-Maki - Feed Post 05 (Artboard 5)', alt: 'Maki-Maki Instagram post 5 (Artboard 5)', meta: '/assets/social/maki-maki/Artboard 5.webp (1080 x 1440 ratio / 3:4)', ratio: '3/4', width: 1920, height: 2560 },
+      { type: 'image', src: '/assets/social/maki-maki/Artboard%206.webp', fileLabel: 'Artboard 6.webp', title: 'Maki-Maki - Feed Post 06 (Artboard 6)', alt: 'Maki-Maki Instagram post 6 (Artboard 6)', meta: '/assets/social/maki-maki/Artboard 6.webp (1080 x 1440 ratio / 3:4)', ratio: '3/4', width: 1920, height: 2560 },
+      { type: 'image', src: '/assets/social/maki-maki/Artboard%207.webp', fileLabel: 'Artboard 7.webp', title: 'Maki-Maki - Feed Post 07 (Artboard 7)', alt: 'Maki-Maki Instagram post 7 (Artboard 7)', meta: '/assets/social/maki-maki/Artboard 7.webp (1080 x 1440 ratio / 3:4)', ratio: '3/4', width: 1920, height: 2560 },
       { type: 'video', src: '/assets/social/maki-maki/Artboard%208.mp4', fileLabel: 'Artboard 8.mp4', title: 'Maki-Maki - Feed Post 08 (Artboard 8)', alt: 'Maki-Maki Instagram motion post 8 (Artboard 8)', meta: '/assets/social/maki-maki/Artboard 8.mp4 (1440 x 1920 px, 3:4 MP4)', ratio: '3/4', width: 1440, height: 1920 },
-      { type: 'image', src: '/assets/social/maki-maki/Artboard%209.png', fileLabel: 'Artboard 9.png', title: 'Maki-Maki - Feed Post 09 (Artboard 9)', alt: 'Maki-Maki Instagram post 9 (Artboard 9)', meta: '/assets/social/maki-maki/Artboard 9.png (1080 x 1440 ratio / 3:4)', ratio: '3/4', width: 1080, height: 1440 }
+      { type: 'image', src: '/assets/social/maki-maki/Artboard%209.webp', fileLabel: 'Artboard 9.webp', title: 'Maki-Maki - Feed Post 09 (Artboard 9)', alt: 'Maki-Maki Instagram post 9 (Artboard 9)', meta: '/assets/social/maki-maki/Artboard 9.webp (1080 x 1440 ratio / 3:4)', ratio: '3/4', width: 1920, height: 2560 }
     ]
   },
   amber: {
@@ -440,15 +440,15 @@ export const SOCIAL_BRANDS: Record<SocialBrandItem['id'], SocialBrandItem> = {
       height: 1920
     },
     posts: [
-      { type: 'image', src: '/assets/social/amber/FEED%201.png', fileLabel: 'FEED 1.png', title: 'Amber - Feed Post 01 (FEED 1)', alt: 'Amber Instagram post 1 (FEED 1)', meta: '/assets/social/amber/FEED 1.png (1080 x 1440 ratio / 3:4)', ratio: '3/4', width: 1080, height: 1440 },
+      { type: 'image', src: '/assets/social/amber/FEED%201.webp', fileLabel: 'FEED 1.webp', title: 'Amber - Feed Post 01 (FEED 1)', alt: 'Amber Instagram post 1 (FEED 1)', meta: '/assets/social/amber/FEED 1.webp (1080 x 1440 ratio / 3:4)', ratio: '3/4', width: 1920, height: 2560 },
       { type: 'video', src: '/assets/social/amber/FEED%202.mp4', fileLabel: 'FEED 2.mp4', title: 'Amber - Feed Post 02 (FEED 2)', alt: 'Amber Instagram motion post 2 (FEED 2)', meta: '/assets/social/amber/FEED 2.mp4 (1440 x 1920 px, 3:4 MP4)', ratio: '3/4', width: 1440, height: 1920 },
-      { type: 'image', src: '/assets/social/amber/FEED%203.png', fileLabel: 'FEED 3.png', title: 'Amber - Feed Post 03 (FEED 3)', alt: 'Amber Instagram post 3 (FEED 3)', meta: '/assets/social/amber/FEED 3.png (1080 x 1440 ratio / 3:4)', ratio: '3/4', width: 1080, height: 1440 },
-      { type: 'image', src: '/assets/social/amber/FEED%204.png', fileLabel: 'FEED 4.png', title: 'Amber - Feed Post 04 (FEED 4)', alt: 'Amber Instagram post 4 (FEED 4)', meta: '/assets/social/amber/FEED 4.png (1080 x 1440 ratio / 3:4)', ratio: '3/4', width: 1080, height: 1440 },
-      { type: 'image', src: '/assets/social/amber/FEED%205.png', fileLabel: 'FEED 5.png', title: 'Amber - Feed Post 05 (FEED 5)', alt: 'Amber Instagram post 5 (FEED 5)', meta: '/assets/social/amber/FEED 5.png (1080 x 1440 ratio / 3:4)', ratio: '3/4', width: 1080, height: 1440 },
-      { type: 'image', src: '/assets/social/amber/FEED%206.png', fileLabel: 'FEED 6.png', title: 'Amber - Feed Post 06 (FEED 6)', alt: 'Amber Instagram post 6 (FEED 6)', meta: '/assets/social/amber/FEED 6.png (1080 x 1440 ratio / 3:4)', ratio: '3/4', width: 1080, height: 1440 },
-      { type: 'image', src: '/assets/social/amber/FEED%207.png', fileLabel: 'FEED 7.png', title: 'Amber - Feed Post 07 (FEED 7)', alt: 'Amber Instagram post 7 (FEED 7)', meta: '/assets/social/amber/FEED 7.png (1080 x 1440 ratio / 3:4)', ratio: '3/4', width: 1080, height: 1440 },
+      { type: 'image', src: '/assets/social/amber/FEED%203.webp', fileLabel: 'FEED 3.webp', title: 'Amber - Feed Post 03 (FEED 3)', alt: 'Amber Instagram post 3 (FEED 3)', meta: '/assets/social/amber/FEED 3.webp (1080 x 1440 ratio / 3:4)', ratio: '3/4', width: 1920, height: 2560 },
+      { type: 'image', src: '/assets/social/amber/FEED%204.webp', fileLabel: 'FEED 4.webp', title: 'Amber - Feed Post 04 (FEED 4)', alt: 'Amber Instagram post 4 (FEED 4)', meta: '/assets/social/amber/FEED 4.webp (1080 x 1440 ratio / 3:4)', ratio: '3/4', width: 1920, height: 2560 },
+      { type: 'image', src: '/assets/social/amber/FEED%205.webp', fileLabel: 'FEED 5.webp', title: 'Amber - Feed Post 05 (FEED 5)', alt: 'Amber Instagram post 5 (FEED 5)', meta: '/assets/social/amber/FEED 5.webp (1080 x 1440 ratio / 3:4)', ratio: '3/4', width: 1920, height: 2560 },
+      { type: 'image', src: '/assets/social/amber/FEED%206.webp', fileLabel: 'FEED 6.webp', title: 'Amber - Feed Post 06 (FEED 6)', alt: 'Amber Instagram post 6 (FEED 6)', meta: '/assets/social/amber/FEED 6.webp (1080 x 1440 ratio / 3:4)', ratio: '3/4', width: 1920, height: 2560 },
+      { type: 'image', src: '/assets/social/amber/FEED%207.webp', fileLabel: 'FEED 7.webp', title: 'Amber - Feed Post 07 (FEED 7)', alt: 'Amber Instagram post 7 (FEED 7)', meta: '/assets/social/amber/FEED 7.webp (1080 x 1440 ratio / 3:4)', ratio: '3/4', width: 1920, height: 2560 },
       { type: 'video', src: '/assets/social/amber/feed%208.mp4', fileLabel: 'feed 8.mp4', title: 'Amber - Feed Post 08 (feed 8)', alt: 'Amber Instagram motion post 8 (feed 8)', meta: '/assets/social/amber/feed 8.mp4 (1440 x 1920 px, 3:4 MP4)', ratio: '3/4', width: 1440, height: 1920 },
-      { type: 'image', src: '/assets/social/amber/FEED%209.png', fileLabel: 'FEED 9.png', title: 'Amber - Feed Post 09 (FEED 9)', alt: 'Amber Instagram post 9 (FEED 9)', meta: '/assets/social/amber/FEED 9.png (1080 x 1440 ratio / 3:4)', ratio: '3/4', width: 1080, height: 1440 }
+      { type: 'image', src: '/assets/social/amber/FEED%209.webp', fileLabel: 'FEED 9.webp', title: 'Amber - Feed Post 09 (FEED 9)', alt: 'Amber Instagram post 9 (FEED 9)', meta: '/assets/social/amber/FEED 9.webp (1080 x 1440 ratio / 3:4)', ratio: '3/4', width: 1920, height: 2560 }
     ]
   },
   'roast-and-rune': {
@@ -460,42 +460,42 @@ export const SOCIAL_BRANDS: Record<SocialBrandItem['id'], SocialBrandItem> = {
     folder: '/assets/social/roast-and-rune',
     phonePreview: {
       type: 'image',
-      src: '/assets/social/roast-and-rune/COVER.png',
-      fileLabel: 'COVER.png',
+      src: '/assets/social/roast-and-rune/COVER.webp',
+      fileLabel: 'COVER.webp',
       title: 'Roast & Rune - Phone Screen Preview',
       alt: 'Phone screen preview of Roast & Rune Instagram feed',
-      meta: '/assets/social/roast-and-rune/COVER.png (1080 x 1440 ratio / 3:4)',
+      meta: '/assets/social/roast-and-rune/COVER.webp (1080 x 1440 ratio / 3:4)',
       ratio: '3/4',
-      width: 1080,
-      height: 1440
+      width: 1920,
+      height: 2560
     },
     posts: [
-      { type: 'image', src: '/assets/social/roast-and-rune/FEED%201.png', fileLabel: 'FEED 1.png', title: 'Roast & Rune - Feed Post 01 (FEED 1)', alt: 'Roast & Rune Instagram post 1 (FEED 1)', meta: '/assets/social/roast-and-rune/FEED 1.png (1080 x 1440 ratio / 3:4)', ratio: '3/4', width: 1080, height: 1440 },
-      { type: 'image', src: '/assets/social/roast-and-rune/FEED%202.png', fileLabel: 'FEED 2.png', title: 'Roast & Rune - Feed Post 02 (FEED 2)', alt: 'Roast & Rune Instagram post 2 (FEED 2)', meta: '/assets/social/roast-and-rune/FEED 2.png (1080 x 1440 ratio / 3:4)', ratio: '3/4', width: 1080, height: 1440 },
-      { type: 'image', src: '/assets/social/roast-and-rune/FEED%203.png', fileLabel: 'FEED 3.png', title: 'Roast & Rune - Feed Post 03 (FEED 3)', alt: 'Roast & Rune Instagram post 3 (FEED 3)', meta: '/assets/social/roast-and-rune/FEED 3.png (1080 x 1440 ratio / 3:4)', ratio: '3/4', width: 1080, height: 1440 },
-      { type: 'image', src: '/assets/social/roast-and-rune/FEED%204.png', fileLabel: 'FEED 4.png', title: 'Roast & Rune - Feed Post 04 (FEED 4)', alt: 'Roast & Rune Instagram post 4 (FEED 4)', meta: '/assets/social/roast-and-rune/FEED 4.png (1080 x 1440 ratio / 3:4)', ratio: '3/4', width: 1080, height: 1440 },
-      { type: 'image', src: '/assets/social/roast-and-rune/FEED%205.png', fileLabel: 'FEED 5.png', title: 'Roast & Rune - Feed Post 05 (FEED 5)', alt: 'Roast & Rune Instagram post 5 (FEED 5)', meta: '/assets/social/roast-and-rune/FEED 5.png (1080 x 1440 ratio / 3:4)', ratio: '3/4', width: 1080, height: 1440 },
-      { type: 'image', src: '/assets/social/roast-and-rune/FEED%206.png', fileLabel: 'FEED 6.png', title: 'Roast & Rune - Feed Post 06 (FEED 6)', alt: 'Roast & Rune Instagram post 6 (FEED 6)', meta: '/assets/social/roast-and-rune/FEED 6.png (1080 x 1440 ratio / 3:4)', ratio: '3/4', width: 1080, height: 1440 },
-      { type: 'image', src: '/assets/social/roast-and-rune/FEED%207.png', fileLabel: 'FEED 7.png', title: 'Roast & Rune - Feed Post 07 (FEED 7)', alt: 'Roast & Rune Instagram post 7 (FEED 7)', meta: '/assets/social/roast-and-rune/FEED 7.png (1080 x 1440 ratio / 3:4)', ratio: '3/4', width: 1080, height: 1440 },
-      { type: 'image', src: '/assets/social/roast-and-rune/FEED%208.png', fileLabel: 'FEED 8.png', title: 'Roast & Rune - Feed Post 08 (FEED 8)', alt: 'Roast & Rune Instagram post 8 (FEED 8)', meta: '/assets/social/roast-and-rune/FEED 8.png (1080 x 1440 ratio / 3:4)', ratio: '3/4', width: 1080, height: 1440 },
-      { type: 'image', src: '/assets/social/roast-and-rune/FEED%209.png', fileLabel: 'FEED 9.png', title: 'Roast & Rune - Feed Post 09 (FEED 9)', alt: 'Roast & Rune Instagram post 9 (FEED 9)', meta: '/assets/social/roast-and-rune/FEED 9.png (1080 x 1440 ratio / 3:4)', ratio: '3/4', width: 1080, height: 1440 }
+      { type: 'image', src: '/assets/social/roast-and-rune/FEED%201.webp', fileLabel: 'FEED 1.webp', title: 'Roast & Rune - Feed Post 01 (FEED 1)', alt: 'Roast & Rune Instagram post 1 (FEED 1)', meta: '/assets/social/roast-and-rune/FEED 1.webp (1080 x 1440 ratio / 3:4)', ratio: '3/4', width: 1920, height: 2560 },
+      { type: 'image', src: '/assets/social/roast-and-rune/FEED%202.webp', fileLabel: 'FEED 2.webp', title: 'Roast & Rune - Feed Post 02 (FEED 2)', alt: 'Roast & Rune Instagram post 2 (FEED 2)', meta: '/assets/social/roast-and-rune/FEED 2.webp (1080 x 1440 ratio / 3:4)', ratio: '3/4', width: 1920, height: 2560 },
+      { type: 'image', src: '/assets/social/roast-and-rune/FEED%203.webp', fileLabel: 'FEED 3.webp', title: 'Roast & Rune - Feed Post 03 (FEED 3)', alt: 'Roast & Rune Instagram post 3 (FEED 3)', meta: '/assets/social/roast-and-rune/FEED 3.webp (1080 x 1440 ratio / 3:4)', ratio: '3/4', width: 1920, height: 2560 },
+      { type: 'image', src: '/assets/social/roast-and-rune/FEED%204.webp', fileLabel: 'FEED 4.webp', title: 'Roast & Rune - Feed Post 04 (FEED 4)', alt: 'Roast & Rune Instagram post 4 (FEED 4)', meta: '/assets/social/roast-and-rune/FEED 4.webp (1080 x 1440 ratio / 3:4)', ratio: '3/4', width: 1920, height: 2560 },
+      { type: 'image', src: '/assets/social/roast-and-rune/FEED%205.webp', fileLabel: 'FEED 5.webp', title: 'Roast & Rune - Feed Post 05 (FEED 5)', alt: 'Roast & Rune Instagram post 5 (FEED 5)', meta: '/assets/social/roast-and-rune/FEED 5.webp (1080 x 1440 ratio / 3:4)', ratio: '3/4', width: 1920, height: 2560 },
+      { type: 'image', src: '/assets/social/roast-and-rune/FEED%206.webp', fileLabel: 'FEED 6.webp', title: 'Roast & Rune - Feed Post 06 (FEED 6)', alt: 'Roast & Rune Instagram post 6 (FEED 6)', meta: '/assets/social/roast-and-rune/FEED 6.webp (1080 x 1440 ratio / 3:4)', ratio: '3/4', width: 1920, height: 2560 },
+      { type: 'image', src: '/assets/social/roast-and-rune/FEED%207.webp', fileLabel: 'FEED 7.webp', title: 'Roast & Rune - Feed Post 07 (FEED 7)', alt: 'Roast & Rune Instagram post 7 (FEED 7)', meta: '/assets/social/roast-and-rune/FEED 7.webp (1080 x 1440 ratio / 3:4)', ratio: '3/4', width: 1920, height: 2560 },
+      { type: 'image', src: '/assets/social/roast-and-rune/FEED%208.webp', fileLabel: 'FEED 8.webp', title: 'Roast & Rune - Feed Post 08 (FEED 8)', alt: 'Roast & Rune Instagram post 8 (FEED 8)', meta: '/assets/social/roast-and-rune/FEED 8.webp (1080 x 1440 ratio / 3:4)', ratio: '3/4', width: 1920, height: 2560 },
+      { type: 'image', src: '/assets/social/roast-and-rune/FEED%209.webp', fileLabel: 'FEED 9.webp', title: 'Roast & Rune - Feed Post 09 (FEED 9)', alt: 'Roast & Rune Instagram post 9 (FEED 9)', meta: '/assets/social/roast-and-rune/FEED 9.webp (1080 x 1440 ratio / 3:4)', ratio: '3/4', width: 1920, height: 2560 }
     ]
   }
 };
 
 export const POSTERS: PosterItem[] = [
-  { id: 'poster-1', src: '/assets/posters/Asset%201.jpg', title: 'Roast & Rune - Payday Sale', alt: 'Roast & Rune Payday Sale promotional poster', meta: '/assets/posters/Asset 1.jpg (2618 x 3489 px)', category: 'promo', categoryLabel: 'Promo & F&B', width: 2618, height: 3489 },
-  { id: 'poster-2', src: '/assets/posters/Asset%202.jpg', title: 'Roast & Rune - Signature Americano', alt: 'Roast & Rune Signature Americano promotional poster', meta: '/assets/posters/Asset 2.jpg (2618 x 3489 px)', category: 'promo', categoryLabel: 'Promo & F&B', width: 2618, height: 3489 },
-  { id: 'poster-3', src: '/assets/posters/Asset%203.jpg', title: 'Puncak Gaming - Tickets or Treat', alt: 'Puncak Gaming Tickets or Treat Halloween event poster', meta: '/assets/posters/Asset 3.jpg (1463 x 1802 px)', category: 'cinematic', categoryLabel: 'Cinematic & Event', width: 1463, height: 1802 },
-  { id: 'poster-4', src: '/assets/posters/Asset%204.jpg', title: 'Puncak Gaming - Haunted Rooftop', alt: 'Puncak Gaming Haunted Rooftop Halloween event poster', meta: '/assets/posters/Asset 4.jpg (1463 x 1802 px)', category: 'cinematic', categoryLabel: 'Cinematic & Event', width: 1463, height: 1802 },
-  { id: 'poster-5', src: '/assets/posters/Asset%205.jpg', title: 'Puncak Gaming - What Will You Do?', alt: 'Puncak Gaming What Will You Do Halloween event poster', meta: '/assets/posters/Asset 5.jpg (1462 x 1802 px)', category: 'cinematic', categoryLabel: 'Cinematic & Event', width: 1462, height: 1802 },
-  { id: 'poster-6', src: '/assets/posters/Asset%206.jpg', title: 'Puncak Gaming - Haunted Nights', alt: 'Puncak Gaming Haunted Nights Halloween event poster', meta: '/assets/posters/Asset 6.jpg (1463 x 1802 px)', category: 'cinematic', categoryLabel: 'Cinematic & Event', width: 1463, height: 1802 },
-  { id: 'poster-7', src: '/assets/posters/Asset%207.jpg', title: 'Puncak Gaming - Movie Time', alt: 'Puncak Gaming Movie Time VIP room event poster', meta: '/assets/posters/Asset 7.jpg (1463 x 1802 px)', category: 'cinematic', categoryLabel: 'Cinematic & Event', width: 1463, height: 1802 },
-  { id: 'poster-8', src: '/assets/posters/Asset%208.jpg', title: 'Puncak Gaming - Youth Pass Promo', alt: 'Puncak Gaming Youth Pass student promo poster', meta: '/assets/posters/Asset 8.jpg (1275 x 1802 px)', category: 'cinematic', categoryLabel: 'Cinematic & Event', width: 1275, height: 1802 },
-  { id: 'poster-9', src: '/assets/posters/Asset%209.jpg', title: 'Puncak Gaming - List Games PS4', alt: 'Puncak Gaming PS4 Regular and Summit game list poster', meta: '/assets/posters/Asset 9.jpg (1274 x 1802 px)', category: 'cinematic', categoryLabel: 'Cinematic & Event', width: 1274, height: 1802 },
-  { id: 'poster-10', src: '/assets/posters/Asset%2010.jpg', title: 'Puncak Gaming - VIP & VVIP Rates', alt: 'Puncak Gaming VIP and VVIP pricing poster', meta: '/assets/posters/Asset 10.jpg (1352 x 1802 px)', category: 'cinematic', categoryLabel: 'Cinematic & Event', width: 1352, height: 1802 },
-  { id: 'poster-11', src: '/assets/posters/Asset%2011.jpg', title: 'Puncak Gaming - COMCUP Tekken 8', alt: 'Puncak Gaming COMCUP Tekken 8 tournament poster', meta: '/assets/posters/Asset 11.jpg (1463 x 1802 px)', category: 'cinematic', categoryLabel: 'Cinematic & Event', width: 1463, height: 1802 },
-  { id: 'poster-12', src: '/assets/posters/Asset%2012.jpg', title: 'Puncak Gaming - Holiday Ke Puncak', alt: 'Puncak Gaming Holiday Ke Puncak school holiday poster', meta: '/assets/posters/Asset 12.jpg (1463 x 1802 px)', category: 'cinematic', categoryLabel: 'Cinematic & Event', width: 1463, height: 1802 }
+  { id: 'poster-1', src: '/assets/posters/Asset%201.webp', title: 'Roast & Rune - Payday Sale', alt: 'Roast & Rune Payday Sale promotional poster', meta: '/assets/posters/Asset 1.webp (1920 x 2559 px)', category: 'promo', categoryLabel: 'Promo & F&B', width: 1920, height: 2559 },
+  { id: 'poster-2', src: '/assets/posters/Asset%202.webp', title: 'Roast & Rune - Signature Americano', alt: 'Roast & Rune Signature Americano promotional poster', meta: '/assets/posters/Asset 2.webp (1920 x 2559 px)', category: 'promo', categoryLabel: 'Promo & F&B', width: 1920, height: 2559 },
+  { id: 'poster-3', src: '/assets/posters/Asset%203.webp', title: 'Puncak Gaming - Tickets or Treat', alt: 'Puncak Gaming Tickets or Treat Halloween event poster', meta: '/assets/posters/Asset 3.webp (1463 x 1802 px)', category: 'cinematic', categoryLabel: 'Cinematic & Event', width: 1463, height: 1802 },
+  { id: 'poster-4', src: '/assets/posters/Asset%204.webp', title: 'Puncak Gaming - Haunted Rooftop', alt: 'Puncak Gaming Haunted Rooftop Halloween event poster', meta: '/assets/posters/Asset 4.webp (1463 x 1802 px)', category: 'cinematic', categoryLabel: 'Cinematic & Event', width: 1463, height: 1802 },
+  { id: 'poster-5', src: '/assets/posters/Asset%205.webp', title: 'Puncak Gaming - What Will You Do?', alt: 'Puncak Gaming What Will You Do Halloween event poster', meta: '/assets/posters/Asset 5.webp (1462 x 1802 px)', category: 'cinematic', categoryLabel: 'Cinematic & Event', width: 1462, height: 1802 },
+  { id: 'poster-6', src: '/assets/posters/Asset%206.webp', title: 'Puncak Gaming - Haunted Nights', alt: 'Puncak Gaming Haunted Nights Halloween event poster', meta: '/assets/posters/Asset 6.webp (1463 x 1802 px)', category: 'cinematic', categoryLabel: 'Cinematic & Event', width: 1463, height: 1802 },
+  { id: 'poster-7', src: '/assets/posters/Asset%207.webp', title: 'Puncak Gaming - Movie Time', alt: 'Puncak Gaming Movie Time VIP room event poster', meta: '/assets/posters/Asset 7.webp (1463 x 1802 px)', category: 'cinematic', categoryLabel: 'Cinematic & Event', width: 1463, height: 1802 },
+  { id: 'poster-8', src: '/assets/posters/Asset%208.webp', title: 'Puncak Gaming - Youth Pass Promo', alt: 'Puncak Gaming Youth Pass student promo poster', meta: '/assets/posters/Asset 8.webp (1275 x 1802 px)', category: 'cinematic', categoryLabel: 'Cinematic & Event', width: 1275, height: 1802 },
+  { id: 'poster-9', src: '/assets/posters/Asset%209.webp', title: 'Puncak Gaming - List Games PS4', alt: 'Puncak Gaming PS4 Regular and Summit game list poster', meta: '/assets/posters/Asset 9.webp (1274 x 1802 px)', category: 'cinematic', categoryLabel: 'Cinematic & Event', width: 1274, height: 1802 },
+  { id: 'poster-10', src: '/assets/posters/Asset%2010.webp', title: 'Puncak Gaming - VIP & VVIP Rates', alt: 'Puncak Gaming VIP and VVIP pricing poster', meta: '/assets/posters/Asset 10.webp (1352 x 1802 px)', category: 'cinematic', categoryLabel: 'Cinematic & Event', width: 1352, height: 1802 },
+  { id: 'poster-11', src: '/assets/posters/Asset%2011.webp', title: 'Puncak Gaming - COMCUP Tekken 8', alt: 'Puncak Gaming COMCUP Tekken 8 tournament poster', meta: '/assets/posters/Asset 11.webp (1463 x 1802 px)', category: 'cinematic', categoryLabel: 'Cinematic & Event', width: 1463, height: 1802 },
+  { id: 'poster-12', src: '/assets/posters/Asset%2012.webp', title: 'Puncak Gaming - Holiday Ke Puncak', alt: 'Puncak Gaming Holiday Ke Puncak school holiday poster', meta: '/assets/posters/Asset 12.webp (1463 x 1802 px)', category: 'cinematic', categoryLabel: 'Cinematic & Event', width: 1463, height: 1802 }
 ];
 
 export const SELECTED_PROJECTS: SelectedProjectSlide[] = [
@@ -504,10 +504,10 @@ export const SELECTED_PROJECTS: SelectedProjectSlide[] = [
     title: 'Athena',
     category: 'Perfume Brand Identity',
     status: 'Case Study',
-    coverSrc: '/assets/brand/athena/cover.jpg',
+    coverSrc: '/assets/brand/athena/cover.webp',
     coverType: 'image',
-    width: 8001,
-    height: 4501,
+    width: 1920,
+    height: 1080,
     alt: 'Athena perfume brand identity visual',
     actionType: 'case-study',
     targetId: 'athena'
@@ -517,10 +517,10 @@ export const SELECTED_PROJECTS: SelectedProjectSlide[] = [
     title: 'VECTR',
     category: 'Tech & Wearable Identity',
     status: 'Case Study',
-    coverSrc: '/assets/brand/vectr/Cover.jpg',
+    coverSrc: '/assets/brand/vectr/Cover.webp',
     coverType: 'image',
-    width: 8000,
-    height: 4500,
+    width: 1920,
+    height: 1080,
     alt: 'VECTR smartwatch brand visual identity',
     actionType: 'case-study',
     targetId: 'vectr'
@@ -530,10 +530,10 @@ export const SELECTED_PROJECTS: SelectedProjectSlide[] = [
     title: 'Coralis',
     category: 'Streetwear Clothing Identity',
     status: 'Case Study',
-    coverSrc: '/assets/brand/coralis/Cover.jpg',
+    coverSrc: '/assets/brand/coralis/Cover.webp',
     coverType: 'image',
-    width: 4000,
-    height: 5000,
+    width: 1920,
+    height: 2400,
     alt: 'Coralis streetwear visual identity showcase',
     actionType: 'case-study',
     targetId: 'coralis'
@@ -543,7 +543,7 @@ export const SELECTED_PROJECTS: SelectedProjectSlide[] = [
     title: 'Trackr',
     category: 'Running & Fitness Identity',
     status: 'Case Study',
-    coverSrc: '/assets/brand/trackr/cover.jpg',
+    coverSrc: '/assets/brand/trackr/cover.webp',
     coverType: 'image',
     width: 1400,
     height: 1338,

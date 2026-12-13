@@ -1,16 +1,18 @@
 'use client';
 
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { motion } from 'framer-motion';
 import { SELECTED_PROJECTS, type SelectedProjectSlide } from '@/data/portfolio';
 import { ArrowLeftIcon, ArrowRightIcon } from './Icons';
 
 interface SelectedProjectsCarouselProps {
+  extraSlides?: SelectedProjectSlide[];
   onOpenProject: (slide: SelectedProjectSlide, triggerEl: HTMLElement | null) => void;
   onSoundClick: () => void;
 }
 
 export default function SelectedProjectsCarousel({
+  extraSlides,
   onOpenProject,
   onSoundClick
 }: SelectedProjectsCarouselProps) {
@@ -28,8 +30,14 @@ export default function SelectedProjectsCarousel({
     return () => window.removeEventListener('resize', updateViewportMode);
   }, []);
 
-  const total = SELECTED_PROJECTS.length;
-  const activeSlide = SELECTED_PROJECTS[activeIndex];
+  const slides = useMemo(
+    () => (extraSlides?.length ? [...extraSlides, ...SELECTED_PROJECTS] : SELECTED_PROJECTS),
+    [extraSlides]
+  );
+
+  const total = slides.length;
+  const safeActiveIndex = Math.min(activeIndex, total - 1);
+  const activeSlide = slides[safeActiveIndex];
   const fanStepX = isCompact ? 64 : activeSlide.width > activeSlide.height ? 185 : 145;
 
   const step = (delta: number) => {
@@ -38,7 +46,7 @@ export default function SelectedProjectsCarousel({
   };
 
   const getOffset = (idx: number) => {
-    let diff = idx - activeIndex;
+    let diff = idx - safeActiveIndex;
     if (diff > total / 2) diff -= total;
     if (diff < -total / 2) diff += total;
     return diff;
@@ -98,7 +106,7 @@ export default function SelectedProjectsCarousel({
           className="selected-carousel-stage relative mt-10 flex h-[380px] touch-pan-y select-none items-center justify-center sm:mt-12 sm:h-[470px]"
           style={{ perspective: 1200 }}
         >
-          {SELECTED_PROJECTS.map((slide, idx) => {
+          {slides.map((slide, idx) => {
             const offset = getOffset(idx);
             const absOffset = Math.abs(offset);
             const isVisible = absOffset <= 2;
@@ -220,7 +228,7 @@ export default function SelectedProjectsCarousel({
               aria-live="polite"
               className="m-0 min-w-[170px] text-center text-sm font-bold tracking-tight text-[var(--band-contrast-text)]"
             >
-              {String(activeIndex + 1).padStart(2, '0')} / {String(total).padStart(2, '0')} &middot; {activeSlide.title}
+              {String(safeActiveIndex + 1).padStart(2, '0')} / {String(total).padStart(2, '0')} &middot; {activeSlide.title}
             </p>
 
             <button

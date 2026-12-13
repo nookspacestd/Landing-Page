@@ -20,7 +20,6 @@ export default function ContactSection({ selectedService, onSoundClick }: Contac
   const [email, setEmail] = useState('');
   const [organisation, setOrganisation] = useState('');
   const [service, setService] = useState(selectedService || 'Brand Identity');
-  const [budget, setBudget] = useState('');
   const [notes, setNotes] = useState('');
 
   const [errors, setErrors] = useState<FieldErrors>({});
@@ -51,7 +50,6 @@ export default function ContactSection({ selectedService, onSoundClick }: Contac
     const trimmedName = name.trim();
     const trimmedEmail = email.trim();
     const trimmedOrg = organisation.trim();
-    const trimmedBudget = budget.trim();
     const trimmedNotes = notes.trim();
 
     const nextErrors: FieldErrors = {};
@@ -89,7 +87,6 @@ export default function ContactSection({ selectedService, onSoundClick }: Contac
     ];
     if (trimmedOrg) lines.push(`Organisation: ${trimmedOrg}`);
     lines.push(`Service: ${service}`);
-    if (trimmedBudget) lines.push(`Budget: ${trimmedBudget}`);
     lines.push('Project description:', trimmedNotes);
 
     const summary = lines.join('\n');
@@ -168,7 +165,6 @@ export default function ContactSection({ selectedService, onSoundClick }: Contac
     setName('');
     setEmail('');
     setOrganisation('');
-    setBudget('');
     setNotes('');
     setErrors({});
     setFormStatus('');
@@ -329,21 +325,6 @@ export default function ContactSection({ selectedService, onSoundClick }: Contac
                       <option value="Poster & Promotional Design">Poster &amp; Promotional Design</option>
                       <option value="Combined Brand + Social Media Package">Combined Brand + Social Media Package</option>
                     </select>
-                  </div>
-
-                  <div className="sm:col-span-2">
-                    <label htmlFor="enquiry-budget" className="block text-sm font-semibold text-[var(--section-dark-text)]">
-                      Budget (optional)
-                    </label>
-                    <input
-                      id="enquiry-budget"
-                      name="budget"
-                      type="text"
-                      value={budget}
-                      onChange={(e) => setBudget(e.target.value)}
-                      placeholder="Estimated project budget range"
-                      className={inputClasses}
-                    />
                   </div>
 
                   <div className="sm:col-span-2">
