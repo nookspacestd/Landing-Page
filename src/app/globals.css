@@ -1,0 +1,195 @@
+@import "tailwindcss";
+
+:root {
+  --royal-primary: #1D4ED8;
+  --royal-hover: #1E40AF;
+  --royal-deep: #1E3A8A;
+  --royal-luminous: #3B82F6;
+
+  /* Default Obsidian Dark Mode tokens */
+  --section-dark-bg: #07080B;
+  --section-dark-surface: #0F1219;
+  --section-dark-elevated: #161B26;
+  --section-dark-text: #F8FAFC;
+  --section-dark-muted: #94A3B8;
+  --section-dark-border: rgba(255, 255, 255, 0.12);
+  --section-dark-border-control: rgba(255, 255, 255, 0.34);
+  --accent-on-section-dark: #60A5FA;
+
+  /* Crisp Light Contrast Band (Navbar, Marquee, Selected Projects) */
+  --band-contrast-bg: #F8FAFC;
+  --band-contrast-surface: #FFFFFF;
+  --band-contrast-text: #090B10;
+  --band-contrast-muted: #475569;
+  --band-contrast-border: rgba(9, 11, 16, 0.12);
+  --band-contrast-border-control: rgba(9, 11, 16, 0.36);
+
+  --navbar-bg: #F8FAFC;
+  --navbar-text: #090B10;
+  --navbar-border: rgba(9, 11, 16, 0.12);
+
+  --danger-text: #FCA5A5;
+  --success-text: #86EFAC;
+}
+
+[data-theme="light"] {
+  --section-dark-bg: #F8FAFC;
+  --section-dark-surface: #FFFFFF;
+  --section-dark-elevated: #F1F5F9;
+  --section-dark-text: #090B10;
+  --section-dark-muted: #475569;
+  --section-dark-border: rgba(9, 11, 16, 0.12);
+  --section-dark-border-control: rgba(9, 11, 16, 0.38);
+  --accent-on-section-dark: #1D4ED8;
+
+  --band-contrast-bg: #EEF2F7;
+  --band-contrast-surface: #FFFFFF;
+  --band-contrast-text: #090B10;
+  --band-contrast-muted: #475569;
+  --band-contrast-border: rgba(9, 11, 16, 0.12);
+  --band-contrast-border-control: rgba(9, 11, 16, 0.38);
+
+  --navbar-bg: #FFFFFF;
+  --navbar-text: #090B10;
+  --navbar-border: rgba(9, 11, 16, 0.12);
+
+  --danger-text: #B91C1C;
+  --success-text: #15803D;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-size: 100%;
+  }
+
+  body {
+    margin: 0;
+    font-family: var(--font-jakarta), system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    background-color: var(--section-dark-bg);
+    color: var(--section-dark-text);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: clip;
+  }
+
+  a[href],
+  button:not(:disabled),
+  summary,
+  select,
+  label[for],
+  [role="button"]:not([aria-disabled="true"]),
+  [role="tab"]:not([aria-disabled="true"]) {
+    cursor: pointer;
+  }
+
+  a[href],
+  button,
+  [role="tab"] {
+    touch-action: manipulation;
+  }
+
+  button:disabled,
+  [aria-disabled="true"] {
+    cursor: not-allowed;
+    opacity: 0.55;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--accent-on-section-dark);
+    outline-offset: 3px;
+  }
+
+  .contrast-band :focus-visible,
+  .site-navbar :focus-visible,
+  [data-theme="light"] :focus-visible {
+    outline: 3px solid var(--royal-primary);
+    outline-offset: 3px;
+  }
+}
+
+.skip-link {
+  position: fixed;
+  left: 1rem;
+  top: -5rem;
+  z-index: 120;
+  padding: 0.75rem 1.25rem;
+  background-color: var(--royal-primary);
+  color: #FFFFFF;
+  font-weight: 700;
+  border-radius: 999px;
+  text-decoration: none;
+  transition: top 0.16s ease;
+}
+
+.skip-link:focus {
+  top: 1rem;
+  outline: 3px solid #FFFFFF;
+}
+
+/* Marquee Ticker */
+@keyframes nook-marquee {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: nook-marquee 26s linear infinite;
+}
+
+.marquee-track.is-paused {
+  animation-play-state: paused;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .marquee-viewport:hover .marquee-track {
+    animation-play-state: paused;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .marquee-track {
+    animation: none;
+  }
+}
+
+/* Zero-gap seamless case study gallery */
+.modal-gallery-seamless {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid var(--section-dark-border);
+}
+
+.modal-gallery-seamless .seamless-item {
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  line-height: 0;
+}
+
+.modal-gallery-seamless img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* Clamp utility */
+.line-clamp-3 {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
