@@ -4,18 +4,22 @@ import React, { useMemo, useState } from 'react';
 import {
   WORK_CATALOG,
   type CaseStudyItem,
-  type SocialBrandItem,
   type WorkCatalogCard,
   type WorkCategory
 } from '@/data/portfolio';
-import { mapCmsCategoryToWorkCategory, type CmsProjectRecord } from '@/lib/supabase';
+import {
+  getMediaTypeFromUrl,
+  mapCmsCategoryToWorkCategory,
+  type CmsProjectRecord
+} from '@/lib/supabase';
 import { CheckIcon, CloseIcon, SearchIcon, ShareIcon } from './Icons';
 
 interface WorkCatalogSectionProps {
   cmsProjects?: CmsProjectRecord[];
   onOpenCaseStudy: (id: CaseStudyItem['id'], triggerEl: HTMLElement | null) => void;
   onOpenCmsProject?: (record: CmsProjectRecord, triggerEl: HTMLElement | null) => void;
-  onSelectSocialBrand: (brandId: SocialBrandItem['id'], scrollToShowcase: boolean) => void;
+  onOpenCmsLightbox?: (record: CmsProjectRecord, triggerEl: HTMLElement | null) => void;
+  onSelectSocialBrand: (brandId: string, scrollToShowcase: boolean) => void;
   onOpenPosterLightbox: (posterIndex: number, triggerEl: HTMLElement | null) => void;
   onSoundClick: () => void;
 }
@@ -24,6 +28,7 @@ export default function WorkCatalogSection({
   cmsProjects = [],
   onOpenCaseStudy,
   onOpenCmsProject,
+  onOpenCmsLightbox,
   onSelectSocialBrand,
   onOpenPosterLightbox,
   onSoundClick
@@ -34,22 +39,38 @@ export default function WorkCatalogSection({
   const [shareStatus, setShareStatus] = useState('');
 
   const combinedCatalog = useMemo(() => {
-    const cmsCards: WorkCatalogCard[] = cmsProjects.map((rec) => ({
-      id: `cms-${rec.id}`,
-      sequence: rec.index_number || '00',
-      title: rec.title,
-      category: mapCmsCategoryToWorkCategory(rec.category),
-      categoryLabel: rec.category,
-      statusLabel: rec.status || 'Completed',
-      summary: rec.description || '',
-      mediaType: 'image',
-      src: rec.image_url,
-      alt: `${rec.title} (${rec.category})`,
-      width: rec.image_width || 1920,
-      height: rec.image_height || 1440,
-      actionType: 'case-study',
-      targetId: rec.id
-    }));
+    const cmsCards: WorkCatalogCard[] = cmsProjects
+      .filter((rec) => rec.show_in_work !== false)
+      .map((rec) => {
+        const workTab = mapCmsCategoryToWorkCategory(rec.category, rec.work_tab);
+        const mediaType = getMediaTypeFromUrl(rec.image_url);
+        const actionType: WorkCatalogCard['actionType'] =
+          workTab === 'social' && rec.show_in_social_showcase
+            ? 'social'
+            : workTab === 'poster'
+              ? 'poster'
+              : 'case-study';
+
+        return {
+          id: `cms-${rec.id}`,
+          sequence: rec.index_number || '00',
+          title: rec.title,
+          category: workTab,
+          categoryLabel: rec.niche_label
+            ? `${rec.category} · ${rec.niche_label}`
+            : rec.category,
+          statusLabel: rec.status || 'Completed',
+          summary: rec.description || '',
+          mediaType,
+          src: rec.image_url,
+          alt: `${rec.title} (${rec.category})`,
+          width: rec.image_width || 1920,
+          height: rec.image_height || 1440,
+          actionType,
+          targetId: rec.id,
+          tags: rec.tags
+        };
+      });
     return [...cmsCards, ...WORK_CATALOG];
   }, [cmsProjects]);
 
@@ -69,7 +90,8 @@ export default function WorkCatalogSection({
       const categoryMatches = activeFilter === 'all' || item.category === activeFilter;
       if (!categoryMatches) return false;
       if (!q) return true;
-      const haystack = `${item.title} ${item.categoryLabel} ${item.statusLabel} ${item.summary}`.toLowerCase();
+      const tagsText = item.tags?.join(' ') || '';
+      const haystack = `${item.title} ${item.categoryLabel} ${item.statusLabel} ${item.summary} ${tagsText}`.toLowerCase();
       return haystack.includes(q);
     });
   }, [combinedCatalog, activeFilter, searchQuery]);
@@ -124,15 +146,26 @@ export default function WorkCatalogSection({
     onSoundClick();
     if (item.id.startsWith('cms-')) {
       const cmsMatch = cmsProjects.find((rec) => rec.id === item.targetId);
-      if (cmsMatch && onOpenCmsProject) {
+      if (!cmsMatch) return;
+
+      if (cmsMatch.work_tab === 'social' && cmsMatch.show_in_social_showcase) {
+        onSelectSocialBrand(`cms-${cmsMatch.id}`, true);
+        return;
+      }
+      if ((cmsMatch.work_tab === 'poster' || cmsMatch.work_tab === 'social') && onOpenCmsLightbox) {
+        onOpenCmsLightbox(cmsMatch, triggerEl);
+        return;
+      }
+      if (onOpenCmsProject) {
         onOpenCmsProject(cmsMatch, triggerEl);
       }
       return;
     }
+
     if (item.actionType === 'case-study') {
-      onOpenCaseStudy(item.targetId as CaseStudyItem['id'], triggerEl);
+      onOpenCaseStudy(item.targetId, triggerEl);
     } else if (item.actionType === 'social') {
-      onSelectSocialBrand(item.targetId as SocialBrandItem['id'], true);
+      onSelectSocialBrand(item.targetId, true);
     } else if (item.actionType === 'poster' && typeof item.posterIndex === 'number') {
       onOpenPosterLightbox(item.posterIndex, triggerEl);
     }
@@ -170,7 +203,7 @@ export default function WorkCatalogSection({
         <div className="mt-8 flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
           <div className="relative w-full lg:max-w-md">
             <label htmlFor="work-search" className="sr-only">
-              Search projects by title or category
+              Search projects by title, category, or tag
             </label>
             <SearchIcon className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-[var(--section-dark-muted)]" />
             <input
@@ -178,7 +211,7 @@ export default function WorkCatalogSection({
               type="search"
               value={searchQuery}
               onChange={(event) => setSearchQuery(event.target.value)}
-              placeholder="Search projects (Athena, Moodcha, Puncak...)"
+              placeholder="Search projects or tags (Athena, Moodcha, F&B...)"
               className="h-12 w-full rounded-full border border-[var(--section-dark-border-control)] bg-[var(--section-dark-surface)] pl-11 pr-11 text-sm text-[var(--section-dark-text)] placeholder:text-[var(--section-dark-muted)] focus:border-[var(--royal-primary)] focus:outline-none"
             />
             {searchQuery.trim() && (
@@ -311,7 +344,7 @@ export default function WorkCatalogSection({
                     onClick={(event) => handleOpenCard(item, event.currentTarget)}
                     className="flex flex-1 flex-col justify-between p-5 text-left"
                   >
-                    <div>
+                    <div className="w-full">
                       <div className="flex items-center justify-between gap-2">
                         <span className="text-xs font-bold tracking-[0.06em] text-[var(--accent-on-section-dark)]">
                           {item.sequence}
@@ -333,6 +366,19 @@ export default function WorkCatalogSection({
                         <p className="mt-2 text-sm text-[var(--section-dark-muted)]">
                           {item.categoryLabel} showcase
                         </p>
+                      )}
+
+                      {item.tags && item.tags.length > 0 && (
+                        <ul className="mt-3 flex flex-wrap gap-1.5">
+                          {item.tags.slice(0, 3).map((tag) => (
+                            <li
+                              key={`${item.id}-${tag}`}
+                              className="rounded-full border border-[var(--section-dark-border)] bg-[var(--section-dark-bg)] px-2.5 py-0.5 text-[11px] font-semibold text-[var(--section-dark-muted)]"
+                            >
+                              #{tag}
+                            </li>
+                          ))}
+                        </ul>
                       )}
                     </div>
                   </button>

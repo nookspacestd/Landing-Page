@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
   SOCIAL_BRANDS,
   type SocialBrandItem,
@@ -19,14 +19,15 @@ export interface LightboxSlide {
 }
 
 interface SocialFeedShowcaseProps {
-  activeBrandId: SocialBrandItem['id'];
-  onSelectBrand: (brandId: SocialBrandItem['id']) => void;
+  activeBrandId: string;
+  extraBrands?: SocialBrandItem[];
+  onSelectBrand: (brandId: string) => void;
   onOpenLightbox: (items: LightboxSlide[], startIndex: number, triggerEl: HTMLElement | null) => void;
   isLightboxOpen: boolean;
   onSoundClick: () => void;
 }
 
-const BRAND_KEYS: SocialBrandItem['id'][] = ['moodcha', 'maki-maki', 'amber', 'roast-and-rune'];
+const DEFAULT_BRAND_KEYS = ['moodcha', 'maki-maki', 'amber', 'roast-and-rune'] as const;
 
 function toLightboxSlide(asset: SocialMediaAsset): LightboxSlide {
   return {
@@ -42,6 +43,7 @@ function toLightboxSlide(asset: SocialMediaAsset): LightboxSlide {
 
 export default function SocialFeedShowcase({
   activeBrandId,
+  extraBrands = [],
   onSelectBrand,
   onOpenLightbox,
   isLightboxOpen,
@@ -52,7 +54,24 @@ export default function SocialFeedShowcase({
   const [motionPaused, setMotionPaused] = useState(false);
   const [isVisible, setIsVisible] = useState(true);
 
-  const brand = SOCIAL_BRANDS[activeBrandId];
+  const { brandKeys, brandsMap } = useMemo(() => {
+    const map: Record<string, SocialBrandItem> = {};
+    const keys: string[] = [];
+
+    for (const extra of extraBrands) {
+      map[extra.id] = extra;
+      keys.push(extra.id);
+    }
+    for (const key of DEFAULT_BRAND_KEYS) {
+      map[key] = SOCIAL_BRANDS[key];
+      keys.push(key);
+    }
+
+    return { brandKeys: keys, brandsMap: map };
+  }, [extraBrands]);
+
+  const resolvedActiveId = brandsMap[activeBrandId] ? activeBrandId : brandKeys[0];
+  const brand = brandsMap[resolvedActiveId];
   const hasMotion =
     brand.phonePreview.type === 'video' || brand.posts.some((post) => post.type === 'video');
 
@@ -97,7 +116,7 @@ export default function SocialFeedShowcase({
         video.pause();
       }
     });
-  }, [activeBrandId, motionPaused, isVisible, isLightboxOpen]);
+  }, [resolvedActiveId, motionPaused, isVisible, isLightboxOpen]);
 
   const brandLightboxList: LightboxSlide[] = [
     toLightboxSlide(brand.phonePreview),
@@ -106,14 +125,14 @@ export default function SocialFeedShowcase({
 
   const handleTabKeyDown = (event: React.KeyboardEvent<HTMLButtonElement>, index: number) => {
     let nextIdx: number | null = null;
-    if (event.key === 'ArrowRight') nextIdx = (index + 1) % BRAND_KEYS.length;
-    else if (event.key === 'ArrowLeft') nextIdx = (index - 1 + BRAND_KEYS.length) % BRAND_KEYS.length;
+    if (event.key === 'ArrowRight') nextIdx = (index + 1) % brandKeys.length;
+    else if (event.key === 'ArrowLeft') nextIdx = (index - 1 + brandKeys.length) % brandKeys.length;
     else if (event.key === 'Home') nextIdx = 0;
-    else if (event.key === 'End') nextIdx = BRAND_KEYS.length - 1;
+    else if (event.key === 'End') nextIdx = brandKeys.length - 1;
 
     if (nextIdx !== null) {
       event.preventDefault();
-      const nextKey = BRAND_KEYS[nextIdx];
+      const nextKey = brandKeys[nextIdx];
       onSoundClick();
       onSelectBrand(nextKey);
       tabRefs.current[nextKey]?.focus();
@@ -147,9 +166,12 @@ export default function SocialFeedShowcase({
             aria-label="Choose a social media brand"
             className="mt-6 flex flex-wrap gap-2.5"
           >
-            {BRAND_KEYS.map((key, index) => {
-              const item = SOCIAL_BRANDS[key];
-              const isSelected = key === activeBrandId;
+            {brandKeys.map((key, index) => {
+              const item = brandsMap[key];
+              const isSelected = key === resolvedActiveId;
+              const subText = item.kicker.includes(' / ')
+                ? item.kicker.split(' / ')[1]
+                : item.categoryLabel;
               return (
                 <button
                   key={key}
@@ -175,7 +197,7 @@ export default function SocialFeedShowcase({
                 >
                   <span>{item.title}</span>
                   <span className={`text-[11px] font-medium ${isSelected ? 'text-white/85' : 'text-[var(--section-dark-muted)]'}`}>
-                    {item.kicker.split(' / ')[1]}
+                    {subText}
                   </span>
                 </button>
               );
@@ -187,11 +209,11 @@ export default function SocialFeedShowcase({
             ref={panelRef}
             id="social-showcase-panel"
             role="tabpanel"
-            aria-labelledby={`social-tab-${activeBrandId}`}
+            aria-labelledby={`social-tab-${resolvedActiveId}`}
             tabIndex={0}
             className="mt-8"
           >
-            <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
+            <div className="mb-6 flex flex-wrap items-start justify-between gap-4">
               <div>
                 <p className="m-0 text-xs font-bold uppercase tracking-[0.06em] text-[var(--accent-on-section-dark)]">
                   {brand.kicker}
@@ -199,6 +221,23 @@ export default function SocialFeedShowcase({
                 <h4 className="mt-1 text-xl font-extrabold tracking-tight sm:text-2xl">
                   {brand.title}
                 </h4>
+                {brand.summary && (
+                  <p className="mt-2 max-w-[64ch] text-sm leading-relaxed text-[var(--section-dark-muted)]">
+                    {brand.summary}
+                  </p>
+                )}
+                {brand.tags && brand.tags.length > 0 && (
+                  <ul className="mt-3 flex flex-wrap gap-2">
+                    {brand.tags.map((tag) => (
+                      <li
+                        key={`${brand.id}-tag-${tag}`}
+                        className="rounded-full border border-[var(--section-dark-border)] bg-[var(--section-dark-bg)] px-3 py-1 text-xs font-semibold text-[var(--section-dark-text)]"
+                      >
+                        #{tag}
+                      </li>
+                    ))}
+                  </ul>
+                )}
               </div>
 
               {hasMotion && (
@@ -270,10 +309,16 @@ export default function SocialFeedShowcase({
 
               {/* 3 x 3 Instagram Grid (3:4 zero crop) */}
               <div className="lg:col-span-8">
-                <div className="grid grid-cols-3 gap-2.5 sm:gap-3.5">
+                <div
+                  className={
+                    brand.posts.length === 1
+                      ? 'mx-auto grid max-w-[360px] grid-cols-1 gap-3.5 lg:mx-0'
+                      : 'grid grid-cols-3 gap-2.5 sm:gap-3.5'
+                  }
+                >
                   {brand.posts.map((post, idx) => (
                     <button
-                      key={`${brand.id}-${post.fileLabel}`}
+                      key={`${brand.id}-${post.fileLabel}-${idx}`}
                       type="button"
                       onClick={(event) => {
                         onSoundClick();

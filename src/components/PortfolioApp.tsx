@@ -11,7 +11,10 @@ import {
 } from '@/data/portfolio';
 import {
   cmsRecordToCaseStudy,
+  cmsRecordToLightboxSlides,
+  cmsRecordToSocialBrand,
   fetchPublishedProjects,
+  getMediaTypeFromUrl,
   type CmsProjectRecord
 } from '@/lib/supabase';
 import { playUiClick } from '@/lib/sound';
@@ -34,7 +37,7 @@ export default function PortfolioApp() {
   const [theme, setTheme] = useState<'dark' | 'light'>('dark');
   const [soundEnabled, setSoundEnabled] = useState(false);
   const [activeSection, setActiveSection] = useState<NavSectionId>('home');
-  const [activeSocialBrand, setActiveSocialBrand] = useState<SocialBrandItem['id']>('moodcha');
+  const [activeSocialBrand, setActiveSocialBrand] = useState<string>('moodcha');
   const [selectedService, setSelectedService] = useState('Brand Identity');
 
   const [cmsProjects, setCmsProjects] = useState<CmsProjectRecord[]>([]);
@@ -75,6 +78,14 @@ export default function PortfolioApp() {
     };
   }, []);
 
+  const cmsSocialBrands = useMemo<SocialBrandItem[]>(
+    () =>
+      cmsProjects
+        .filter((rec) => rec.show_in_social_showcase)
+        .map(cmsRecordToSocialBrand),
+    [cmsProjects]
+  );
+
   const cmsCarouselSlides = useMemo<SelectedProjectSlide[]>(
     () =>
       cmsProjects
@@ -82,14 +93,17 @@ export default function PortfolioApp() {
         .map((rec) => ({
           id: `cms-${rec.id}`,
           title: rec.title,
-          category: rec.category,
+          category: rec.niche_label ? `${rec.category} · ${rec.niche_label}` : rec.category,
           status: rec.status || 'Completed',
           coverSrc: rec.image_url,
-          coverType: 'image',
+          coverType: getMediaTypeFromUrl(rec.image_url),
           width: rec.image_width || 1920,
           height: rec.image_height || 1440,
           alt: `${rec.title} (${rec.category})`,
-          actionType: 'case-study',
+          actionType:
+            rec.work_tab === 'social' && rec.show_in_social_showcase
+              ? 'social'
+              : 'case-study',
           targetId: rec.id
         })),
     [cmsProjects]
@@ -170,7 +184,7 @@ export default function PortfolioApp() {
     }
   }, []);
 
-  const handleSelectSocialBrand = useCallback((brandId: SocialBrandItem['id'], scrollToShowcase: boolean) => {
+  const handleSelectSocialBrand = useCallback((brandId: string, scrollToShowcase: boolean) => {
     setActiveSocialBrand(brandId);
     if (scrollToShowcase) {
       const showcaseEl = document.getElementById('social-showcase');
@@ -180,24 +194,6 @@ export default function PortfolioApp() {
     }
   }, []);
 
-  const handleOpenSelectedProject = useCallback(
-    (slide: SelectedProjectSlide, triggerEl: HTMLElement | null) => {
-      if (slide.id.startsWith('cms-')) {
-        const cmsMatch = cmsProjects.find((rec) => rec.id === slide.targetId);
-        if (cmsMatch) {
-          openCmsCaseStudy(cmsMatch, triggerEl);
-        }
-        return;
-      }
-      if (slide.actionType === 'case-study') {
-        openCaseStudy(slide.targetId as CaseStudyItem['id'], triggerEl);
-      } else {
-        handleSelectSocialBrand(slide.targetId as SocialBrandItem['id'], true);
-      }
-    },
-    [cmsProjects, openCaseStudy, openCmsCaseStudy, handleSelectSocialBrand]
-  );
-
   const openLightbox = useCallback((items: LightboxSlide[], startIndex: number, triggerEl: HTMLElement | null) => {
     lastLightboxTriggerRef.current = triggerEl;
     setLightboxState({
@@ -206,6 +202,38 @@ export default function PortfolioApp() {
       isOpen: true
     });
   }, []);
+
+  const openCmsLightbox = useCallback(
+    (record: CmsProjectRecord, triggerEl: HTMLElement | null) => {
+      openLightbox(cmsRecordToLightboxSlides(record), 0, triggerEl);
+    },
+    [openLightbox]
+  );
+
+  const handleOpenSelectedProject = useCallback(
+    (slide: SelectedProjectSlide, triggerEl: HTMLElement | null) => {
+      if (slide.id.startsWith('cms-')) {
+        const cmsMatch = cmsProjects.find((rec) => rec.id === slide.targetId);
+        if (!cmsMatch) return;
+
+        if (cmsMatch.work_tab === 'social' && cmsMatch.show_in_social_showcase) {
+          handleSelectSocialBrand(`cms-${cmsMatch.id}`, true);
+        } else if (cmsMatch.work_tab === 'poster' || cmsMatch.work_tab === 'social') {
+          openCmsLightbox(cmsMatch, triggerEl);
+        } else {
+          openCmsCaseStudy(cmsMatch, triggerEl);
+        }
+        return;
+      }
+
+      if (slide.actionType === 'case-study') {
+        openCaseStudy(slide.targetId, triggerEl);
+      } else {
+        handleSelectSocialBrand(slide.targetId, true);
+      }
+    },
+    [cmsProjects, openCaseStudy, openCmsCaseStudy, openCmsLightbox, handleSelectSocialBrand]
+  );
 
   const closeLightbox = useCallback(() => {
     setLightboxState((prev) => ({ ...prev, isOpen: false }));
@@ -261,12 +289,14 @@ export default function PortfolioApp() {
           cmsProjects={cmsProjects}
           onOpenCaseStudy={openCaseStudy}
           onOpenCmsProject={openCmsCaseStudy}
+          onOpenCmsLightbox={openCmsLightbox}
           onSelectSocialBrand={handleSelectSocialBrand}
           onOpenPosterLightbox={openPosterLightbox}
           onSoundClick={triggerClickSound}
         />
         <SocialFeedShowcase
           activeBrandId={activeSocialBrand}
+          extraBrands={cmsSocialBrands}
           onSelectBrand={(brandId) => handleSelectSocialBrand(brandId, false)}
           onOpenLightbox={openLightbox}
           isLightboxOpen={lightboxState.isOpen}

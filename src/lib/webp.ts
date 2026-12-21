@@ -10,10 +10,24 @@ export interface WebpConversionResult {
   fileName: string;
 }
 
+export interface PreparedMediaAsset {
+  type: 'image' | 'video';
+  file: File;
+  previewUrl: string;
+  originalSize: number;
+  outputSize: number;
+  savingsPercent: number;
+  width: number;
+  height: number;
+  fileName: string;
+}
+
 export interface WebpConversionOptions {
   maxWidth?: number;
   quality?: number;
 }
+
+const MAX_VIDEO_BYTES = 25 * 1024 * 1024;
 
 export function formatBytes(bytes: number): string {
   if (!Number.isFinite(bytes) || bytes <= 0) return '0 B';
@@ -24,13 +38,26 @@ export function formatBytes(bytes: number): string {
   return `${mb.toFixed(2)} MB`;
 }
 
+export function compareNaturalFilenames(a: string, b: string): number {
+  return a.localeCompare(b, undefined, { numeric: true, sensitivity: 'base' });
+}
+
+function sanitizeBaseName(originalName: string): string {
+  const base = originalName.replace(/\.[^/.]+$/, '').trim() || 'project-media';
+  return (
+    base
+      .toLowerCase()
+      .replace(/[^a-z0-9-_]+/g, '-')
+      .replace(/^-+|-+$/g, '') || 'project-media'
+  );
+}
+
 function toWebpFilename(originalName: string): string {
-  const base = originalName.replace(/\.[^/.]+$/, '').trim() || 'project-image';
-  const clean = base
-    .toLowerCase()
-    .replace(/[^a-z0-9-_]+/g, '-')
-    .replace(/^-+|-+$/g, '');
-  return `${clean || 'project-image'}.webp`;
+  return `${sanitizeBaseName(originalName)}.webp`;
+}
+
+function toMp4Filename(originalName: string): string {
+  return `${sanitizeBaseName(originalName)}.mp4`;
 }
 
 export async function convertImageToWebp(
@@ -117,4 +144,73 @@ export async function convertImageToWebp(
   } finally {
     URL.revokeObjectURL(objectUrl);
   }
+}
+
+async function prepareMp4Video(inputFile: File): Promise<PreparedMediaAsset> {
+  if (typeof window === 'undefined' || typeof document === 'undefined') {
+    throw new Error('Media inspection must run in a browser environment.');
+  }
+
+  if (inputFile.size > MAX_VIDEO_BYTES) {
+    throw new Error('MP4 video exceeds the 25 MB upload limit.');
+  }
+
+  const fileName = toMp4Filename(inputFile.name);
+  const videoFile = new File([inputFile], fileName, { type: 'video/mp4' });
+  const previewUrl = URL.createObjectURL(videoFile);
+
+  const dims = await new Promise<{ width: number; height: number }>((resolve) => {
+    const video = document.createElement('video');
+    video.preload = 'metadata';
+    video.muted = true;
+    const done = (width: number, height: number) => {
+      video.removeAttribute('src');
+      resolve({ width, height });
+    };
+    const timer = window.setTimeout(() => done(1080, 1440), 2500);
+    video.onloadedmetadata = () => {
+      window.clearTimeout(timer);
+      done(video.videoWidth || 1080, video.videoHeight || 1440);
+    };
+    video.onerror = () => {
+      window.clearTimeout(timer);
+      done(1080, 1440);
+    };
+    video.src = previewUrl;
+  });
+
+  return {
+    type: 'video',
+    file: videoFile,
+    previewUrl,
+    originalSize: inputFile.size,
+    outputSize: inputFile.size,
+    savingsPercent: 0,
+    width: Math.min(8000, Math.max(1, dims.width)),
+    height: Math.min(8000, Math.max(1, dims.height)),
+    fileName
+  };
+}
+
+export async function preparePortfolioMediaFile(
+  inputFile: File,
+  options: WebpConversionOptions = {}
+): Promise<PreparedMediaAsset> {
+  const isMp4 = inputFile.type === 'video/mp4' || inputFile.name.toLowerCase().endsWith('.mp4');
+  if (isMp4) {
+    return prepareMp4Video(inputFile);
+  }
+
+  const webp = await convertImageToWebp(inputFile, options);
+  return {
+    type: 'image',
+    file: webp.file,
+    previewUrl: webp.previewUrl,
+    originalSize: webp.originalSize,
+    outputSize: webp.webpSize,
+    savingsPercent: webp.savingsPercent,
+    width: webp.width,
+    height: webp.height,
+    fileName: webp.fileName
+  };
 }

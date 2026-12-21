@@ -9,7 +9,7 @@ export interface ArtboardImage {
 }
 
 export interface CaseStudyItem {
-  id: 'athena' | 'vectr' | 'coralis' | 'trackr' | 'terrakin' | 'nginep';
+  id: string;
   kicker: string;
   title: string;
   categoryLabel: string;
@@ -37,11 +37,12 @@ export interface SocialMediaAsset {
 }
 
 export interface SocialBrandItem {
-  id: 'moodcha' | 'maki-maki' | 'amber' | 'roast-and-rune';
+  id: string;
   kicker: string;
   title: string;
   categoryLabel: string;
   summary: string;
+  tags?: string[];
   folder: string;
   phonePreview: SocialMediaAsset;
   posts: SocialMediaAsset[];
@@ -89,6 +90,7 @@ export interface WorkCatalogCard {
   actionType: 'case-study' | 'social' | 'poster';
   targetId: string;
   posterIndex?: number;
+  tags?: string[];
 }
 
 export interface ServiceItem {
